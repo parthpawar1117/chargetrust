@@ -17,6 +17,9 @@ from src.feature_engineering import build_world, station_history
 from src.pipeline import load_scenario, load_stations
 from src.recommendation_engine import STRATEGY_LABELS, Recommender
 from src.simulator import simulate_network
+from src.config import DATA
+from src.national.normalise import COMPAT_UNKNOWN, CONNECTOR_CHOICES, compatible, filter_stations
+from src.national.local_world import build_local
 
 st.set_page_config(page_title="ChargeTrust", page_icon="⚡", layout="wide")
 
@@ -57,9 +60,20 @@ def scenario_world(name):
     return load_scenario(name)
 
 
+@st.cache_data
+def national():
+    f = DATA / "processed" / "india_stations.csv"
+    return pd.read_csv(f) if f.exists() else None
+
+
 @st.cache_resource
-def custom_world(demand, downtime, peak, ports, dur):
-    stn = load_stations().copy()
+def local_world(key, _stations, lat, lon, scenario):
+    return build_local(_stations, lat, lon, scenario=scenario, n=40, radius_km=40)
+
+
+@st.cache_resource
+def custom_world(key, _stations, demand, downtime, peak, ports, dur):
+    stn = _stations.copy()
     if ports:
         stn["sim_ports"] = ports
     snaps, sess, params = simulate_network(stn, "A_normal", overrides=dict(demand=demand, downtime=downtime,
@@ -105,15 +119,38 @@ def station_map(scored, origin, best_id, nearest_id):
 
 
 # ---------------- sidebar
+nat = national()
 st.sidebar.markdown("### ⚡ ChargeTrust")
+region = st.sidebar.radio("Region", ["Pune demo", "Anywhere in India"], index=0,
+                          help="Pune demo uses the 42 stations the models were trained on. "
+                               "India mode simulates behaviour for the 40 nearest real stations.")
 scenario = st.sidebar.selectbox("Simulation scenario", list(SCENARIOS), index=1,
                                 format_func=lambda s: s.split("_", 1)[0] + " · " + s.split("_", 1)[1].replace("_", " "))
-place = st.sidebar.selectbox("Starting point", list(PLACES) + ["Custom"], index=list(PLACES).index("Pimpri"))
-if place == "Custom":
-    lat = st.sidebar.number_input("Latitude", 18.40, 18.75, 18.53, format="%.4f")
-    lon = st.sidebar.number_input("Longitude", 73.70, 74.05, 73.85, format="%.4f")
+want_conn, incl_unknown = [], True
+if region == "Anywhere in India" and nat is not None:
+    states = sorted(nat.state.dropna().unique())
+    state = st.sidebar.selectbox("State / UT", states, index=states.index("Maharashtra") if "Maharashtra" in states else 0)
+    cities = nat[nat.state == state].city.value_counts()
+    city = st.sidebar.selectbox("City", ["(custom point)"] + list(cities.index),
+                                format_func=lambda c: c if c == "(custom point)" else f"{c} ({cities[c]})")
+    if city == "(custom point)":
+        lat = st.sidebar.number_input("Latitude", 6.0, 37.6, float(nat[nat.state == state].lat.median()), format="%.4f")
+        lon = st.sidebar.number_input("Longitude", 68.0, 97.5, float(nat[nat.state == state].lon.median()), format="%.4f")
+    else:
+        sub = nat[(nat.state == state) & (nat.city == city)]
+        lat, lon = float(sub.lat.median()), float(sub.lon.median())
+    want_conn = st.sidebar.multiselect("Your vehicle's connector", CONNECTOR_CHOICES, default=[])
+    incl_unknown = st.sidebar.checkbox("Include stations with unknown connectors", value=True)
 else:
-    lat, lon = PLACES[place]
+    if region == "Anywhere in India":
+        st.sidebar.warning("National dataset not built yet; showing the Pune demo.")
+        region = "Pune demo"
+    place = st.sidebar.selectbox("Starting point", list(PLACES) + ["Custom"], index=list(PLACES).index("Pimpri"))
+    if place == "Custom":
+        lat = st.sidebar.number_input("Latitude", 18.40, 18.75, 18.53, format="%.4f")
+        lon = st.sidebar.number_input("Longitude", 73.70, 74.05, 73.85, format="%.4f")
+    else:
+        lat, lon = PLACES[place]
 day = st.sidebar.select_slider("Day (held-out test week)", options=[26, 27, 28, 29], value=27)
 hour = st.sidebar.slider("Time of day", 0.0, 23.5, 15.5, 0.5, format="%.1f h")
 need = st.sidebar.slider("Charge needed (kWh)", 5, 60, 25)
@@ -126,10 +163,24 @@ st.sidebar.caption("Default view is the seeded demo case (B · Pimpri · day 27 
                    "Start points are approximate locality centres.")
 
 am, wm = models()
-stations = load_stations()
-world, sess, params, hist = scenario_world(scenario)
+if region == "Pune demo":
+    stations = load_stations()
+    world, sess, params, hist = scenario_world(scenario)
+    region_key = f"pune|{scenario}"
+else:
+    pool = filter_stations(nat, connectors=want_conn or None, include_unknown=incl_unknown) if want_conn else nat
+    region_key = f"in|{lat:.4f}|{lon:.4f}|{scenario}|{','.join(want_conn)}|{incl_unknown}"
+    loc = local_world(region_key, pool, lat, lon, scenario)
+    if loc is None:
+        st.error("Fewer than two mapped stations within 40 km of this point match the filters. "
+                 "Try another city or include unknown connectors.")
+        st.stop()
+    stations, world, hist = loc.stations, loc.world, loc.hist
 rec = Recommender(world, hist, stations, am, wm, urgency=urgency)
 scored = rec.score(lat, lon, t0)
+if region != "Pune demo":
+    comp = compatible(stations.set_index("station_id").loc[scored.station_id].reset_index(), want_conn) if want_conn else None
+    scored["compatibility"] = comp.to_numpy() if comp is not None else "No connector filter"
 cats = rec.categories(scored)
 best = scored.iloc[0]
 nearest = scored.loc[scored.travel_min.idxmin()]
@@ -137,17 +188,106 @@ nearest = scored.loc[scored.travel_min.idxmin()]
 # ---------------- header
 st.markdown('<div class="ct-hero"><h1>ChargeTrust</h1><span>Intelligent EV Charging Recommendations</span></div>',
             unsafe_allow_html=True)
-st.markdown('<span class="ct-badge real">Real · 42 OpenStreetMap charger locations</span>'
+st.markdown(f'<span class="ct-badge real">Real · {len(stations)} OpenStreetMap charger locations in view'
+            f'{" · " + format(len(nat), ",") + " nationwide" if nat is not None else ""}</span>'
             '<span class="ct-badge sim">Simulated · queues, outages, operator status</span>'
             f'<span class="ct-badge">Scenario {scenario}</span>', unsafe_allow_html=True)
 st.write("")
 
-tab_rec, tab_cmp, tab_sim, tab_model, tab_about = st.tabs(
-    ["Recommend", "Compare stations", "Simulation lab", "Model intelligence", "Data & method"])
+tab_nat, tab_exp, tab_rec, tab_cmp, tab_sim, tab_model, tab_about = st.tabs(
+    ["National overview", "Explore stations", "Smart recommendations", "Compare stations", "Simulation lab",
+     "Model intelligence", "Data quality"])
+
+def national_map(df, view=None, height=520):
+    df = df.copy()
+    big = len(df) > 2500
+    if big:  # aggregate instead of drawing thousands of markers
+        layer = pdk.Layer("HexagonLayer", df, get_position="[lon, lat]", radius=6000, elevation_scale=0,
+                          extruded=False, pickable=True, coverage=0.9,
+                          color_range=[[19, 47, 61], [22, 86, 89], [29, 128, 110], [37, 171, 130], [46, 229, 157], [170, 255, 214]])
+        tip = {"html": "<b>{elevationValue}</b> stations in this cell"}
+    else:
+        df["tip"] = df.apply(lambda r: f"<b>{r['name'] if isinstance(r['name'], str) else (r['operator'] if isinstance(r['operator'], str) else 'Unnamed')}</b>"
+                             f"<br/>{r['city'] if isinstance(r['city'], str) else ''}, {r['state']}"
+                             f"<br/>Connectors: {r['connectors'] if isinstance(r['connectors'], str) and r['connectors'] else 'unknown'}"
+                             f"<br/>Max power: {str(r['max_power_kw']) + ' kW' if pd.notna(r['max_power_kw']) else 'unknown'}"
+                             f"<br/>Operational status: unknown", axis=1)
+        layer = pdk.Layer("ScatterplotLayer", df, get_position="[lon, lat]", get_fill_color=[46, 229, 157, 200],
+                          get_radius=120, radius_min_pixels=2, radius_max_pixels=8, pickable=True)
+        tip = {"html": "{tip}", "style": {"backgroundColor": CARD, "color": "#E8EEF7"}}
+    view = view or pdk.ViewState(latitude=22.5, longitude=79.0, zoom=3.8)
+    st.pydeck_chart(pdk.Deck(layers=[layer], initial_view_state=view, map_style=pdk.map_styles.CARTO_DARK, tooltip=tip),
+                    height=height)
+    if big:
+        st.caption(f"{len(df):,} stations aggregated into 6 km hexagons for speed. Filter to a state or city to see markers.")
+
+
+with tab_nat:
+    if nat is None:
+        st.info("National dataset not built yet. Run `python -m src.national.ingest_osm` then "
+                "`python -m src.national.normalise`. The Pune demo works without it.")
+    else:
+        q = json.loads((DATA / "metadata" / "data_quality_report.json").read_text(encoding="utf-8"))
+        st.markdown('<span class="ct-badge real">Category A · real infrastructure (OpenStreetMap)</span>'
+                    '<span class="ct-badge">Category B · real operational data: none available</span>',
+                    unsafe_allow_html=True)
+        st.write("")
+        k = st.columns(6)
+        with k[0]: card("Unique mapped stations", f"{q['unique_stations']:,}", "after duplicate removal")
+        with k[1]: card("States / UTs", f"{q['states_represented']}", "with at least one station")
+        with k[2]: card("Cities / towns", f"{q['cities_represented']:,}", "tagged or nearest place")
+        with k[3]: card("Known operator", f"{q['share_with_operator']:.0%}", f"{q['unique_stations'] - q['missing']['operator']:,} stations")
+        with k[4]: card("Known connectors", f"{q['share_with_connector_info']:.0%}", f"{q['unique_stations'] - q['missing']['connector_info']:,} stations")
+        with k[5]: card("Operational status", "Unknown", f"for all {q['unique_stations']:,} · no public feed")
+        st.write("")
+        a, b = st.columns([1.5, 1])
+        with a:
+            national_map(nat)
+        with b:
+            ss = pd.read_csv(DATA / "processed" / "state_summary.csv")
+            fig = go.Figure(go.Bar(y=ss.state.head(15)[::-1], x=ss.stations.head(15)[::-1], orientation="h", marker_color=GREEN))
+            fig.update_layout(height=520, paper_bgcolor=NAVY, plot_bgcolor=NAVY, font_color="#E8EEF7",
+                              title="Mapped stations by state (top 15)", margin=dict(l=10, r=10, t=40, b=30))
+            st.plotly_chart(fig, width="stretch")
+        st.caption("Coverage reflects what volunteers have mapped in OpenStreetMap, not the true number of chargers. "
+                   "A listed station is not necessarily operational.")
+
+with tab_exp:
+    if nat is None:
+        st.info("National dataset not built yet.")
+    else:
+        f1, f2, f3, f4, f5 = st.columns(5)
+        e_state = f1.selectbox("State", ["All"] + sorted(nat.state.dropna().unique()), key="e_state")
+        base = nat if e_state == "All" else nat[nat.state == e_state]
+        e_city = f2.selectbox("City", ["All"] + list(base.city.value_counts().index), key="e_city")
+        ops = base.operator.dropna().str.strip().value_counts()
+        e_op = f3.selectbox("Operator", ["All"] + list(ops.index[:60]), key="e_op")
+        e_conn = f4.multiselect("Connector", CONNECTOR_CHOICES, key="e_conn")
+        e_pow = f5.select_slider("Min power (kW)", options=[0, 3, 7, 15, 22, 30, 50, 60, 120], value=0, key="e_pow")
+        e_unk = st.checkbox("Include stations whose connectors or power are unknown", value=True, key="e_unk")
+        res = filter_stations(nat, state=None if e_state == "All" else e_state, city=None if e_city == "All" else e_city,
+                              operator=None if e_op == "All" else e_op, connectors=e_conn or None,
+                              min_power_kw=e_pow or None, include_unknown=e_unk)
+        if e_conn:
+            res = res.assign(compatibility=compatible(res, e_conn))
+        st.markdown(f"**{len(res):,} stations** match · real OpenStreetMap infrastructure · operational status unknown")
+        if len(res):
+            v = None if e_state == "All" else pdk.ViewState(latitude=float(res.lat.median()), longitude=float(res.lon.median()),
+                                                             zoom=10.5 if e_city != "All" else 6.2)
+            national_map(res, v, height=440)
+            per = 200
+            pages = max(1, int(np.ceil(len(res) / per)))
+            pg = st.number_input(f"Page (of {pages}, {per} per page)", 1, pages, 1) if pages > 1 else 1
+            cols = ["station_id", "name", "operator", "city", "state", "connectors", "max_power_kw", "num_connectors",
+                    "verification_status", "operational_status"] + (["compatibility"] if e_conn else [])
+            show = res[cols].iloc[(pg - 1) * per: pg * per].copy()
+            show["connectors"] = show["connectors"].fillna("").replace("", COMPAT_UNKNOWN)
+            st.dataframe(show, hide_index=True, width="stretch")
 
 with tab_rec:
     c = st.columns(5)
-    with c[0]: card("Mapped stations", f"{len(stations)}", "real OSM locations")
+    with c[0]: card("Stations in view", f"{len(stations)}", "real OSM locations" if region == "Pune demo"
+                    else "nearest 40 within 40 km · real OSM")
     with c[1]: card("Predicted working", f"{int((scored.p_up >= 0.5).sum())}", "P(working) ≥ 50% · simulated")
     with c[2]: card("Congested", f"{int((scored.wait_pred > 10).sum())}", "predicted wait > 10 min")
     with c[3]: card("Avg predicted wait", f"{scored.wait_pred.mean():.1f} min", "when working")
@@ -194,10 +334,12 @@ with tab_rec:
                "without seeing it.")
 
     st.markdown("#### Ranked stations")
-    show = scored.head(12)[["name", "km", "travel_min", "p_up", "wait_pred", "expected_min", "confidence", "reported"]]
+    show = scored.head(12)[["name", "km", "travel_min", "p_up", "wait_pred", "expected_min", "confidence", "reported"]
+                           + (["compatibility"] if "compatibility" in scored else [])]
     st.dataframe(show.rename(columns={"name": "Station", "km": "km", "travel_min": "Drive (min)", "p_up": "P(working)",
                                       "wait_pred": "Pred. wait (min)", "expected_min": "Expected to charge (min)",
-                                      "confidence": "Confidence", "reported": "Operator feed"}),
+                                      "confidence": "Confidence", "reported": "Operator feed (simulated)",
+                                      "compatibility": "Connector compatibility"}),
                  hide_index=True, width="stretch",
                  column_config={"P(working)": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
                                 "km": st.column_config.NumberColumn(format="%.1f"),
@@ -239,8 +381,8 @@ with tab_sim:
     if st.button("Run simulation", type="primary"):
         st.session_state["sim"] = (demand, downtime, peak, ports, dur)
     if "sim" in st.session_state:
-        with st.spinner("Simulating 30 days at 42 stations…"):
-            w2, h2, stn2 = custom_world(*st.session_state["sim"])
+        with st.spinner(f"Simulating 30 days at {len(stations)} stations…"):
+            w2, h2, stn2 = custom_world(region_key, stations, *st.session_state["sim"])
         rec2 = Recommender(w2, h2, stn2, am, wm, urgency=urgency)
         sc2 = rec2.score(lat, lon, t0)
         out2 = run_request(w2, rec2, pd.Series({"lat": lat, "lon": lon, "t0": t0}),
@@ -302,22 +444,46 @@ with tab_model:
 
 with tab_about:
     st.markdown("""
-#### What is real and what is simulated
-- **Real:** 42 charging-station locations in Pune and Pimpri-Chinchwad from OpenStreetMap (© OpenStreetMap contributors, ODbL),
-  fetched 25 Dec 2026. Operator tags where mapped.
-- **Simulated:** arrivals, charging sessions, queues, outages, repairs and what the operator feed reports. No real-time data
-  is claimed. Port counts are assumed (2) where OSM has no capacity tag.
-
+#### Three data categories
+| Category | Meaning | In ChargeTrust |
+| --- | --- | --- |
+| **A · Real infrastructure** | Locations, names, operators, connectors, power as mapped | OpenStreetMap, Pune demo and national dataset |
+| **B · Real operational data** | Live connector status, real queues, real sessions | **None.** No public real-time feed was available. |
+| **C · Simulated operations** | Arrivals, queues, outages, operator-feed status, waits | Every P(working), wait and replay number in the app |
+""")
+    if nat is not None:
+        q = json.loads((DATA / "metadata" / "data_quality_report.json").read_text(encoding="utf-8"))
+        st.markdown("#### National data quality (OpenStreetMap)")
+        k = st.columns(5)
+        with k[0]: card("Source records", f"{q['total_source_records']:,}", "charging stations returned")
+        with k[1]: card("Exact repeats", f"{q['exact_duplicate_ids']:,}", "same OSM id in two state queries")
+        with k[2]: card("Probable duplicates", f"{q['probable_duplicates_merged']:,}", "merged with an explained rule")
+        with k[3]: card("Unique stations", f"{q['unique_stations']:,}", "in india_stations.csv")
+        with k[4]: card("Known power", f"{q['share_with_power']:.0%}", "max kW from socket tags")
+        m = q["missing"]
+        st.dataframe(pd.DataFrame({"Field": list(m), "Missing": list(m.values()),
+                                   "Share missing": [f"{v / q['unique_stations']:.0%}" for v in m.values()]}),
+                     hide_index=True, width="stretch")
+        dpath = DATA / "processed" / "duplicates.csv"
+        if dpath.exists():
+            st.markdown("**Duplicate decisions (first 50), each with its reason**")
+            st.dataframe(pd.read_csv(dpath).head(50), hide_index=True, width="stretch")
+        reg = DATA / "metadata" / "source_registry.json"
+        if reg.exists():
+            st.markdown("#### Sources investigated")
+            st.dataframe(pd.DataFrame(json.loads(reg.read_text(encoding="utf-8"))["sources"])[["name", "status", "used", "note"]],
+                         hide_index=True, width="stretch")
+    st.markdown("""
 #### How a recommendation is made
-1. For each station, estimate the drive time (straight-line distance × 1.35, 24 km/h off-peak, 15 km/h at peak).
-2. Predict P(working on arrival) from the operator feed, time since the last session started and station history
-   (calibrated gradient boosting).
-3. Predict the wait if it is working (gradient boosting, used only because it beat the baselines on validation).
-4. Expected minutes = drive + P × wait + (1 − P) × fallback, where fallback is the best next station if this one is dead.
+1. Drive time from straight-line distance × 1.35 (24 km/h off-peak, 15 km/h at peak).
+2. P(working on arrival) from the (simulated) operator feed, time since the last session and station history.
+3. Predicted wait if working (gradient boosting; used because it beat the baselines on validation).
+4. Expected minutes = drive + P × wait + (1 − P) × fallback.
 
 #### Limitations
-- Behaviour is simulated, so absolute minutes depend on the assumptions (documented in `docs/TECHNICAL_DOCUMENTATION.md`).
-- OSM maps only part of Pune's charging network.
-- Drive times are estimates, not routed.
-- The next step is real feeds via OCPI and driver check-ins.
+- Operational behaviour is simulated everywhere; no claim of real-time availability is made.
+- The models were trained on simulated Pune data; transfer to other cities is measured only inside the simulator
+  (`reports/generalisation.md`).
+- OpenStreetMap coverage is incomplete and uneven across states.
+- Map data © OpenStreetMap contributors (ODbL). Base map © CARTO.
 """)

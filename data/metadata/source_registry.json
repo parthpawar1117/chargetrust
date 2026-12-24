@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-12-25",
+  "sources": [
+    {"name": "OpenStreetMap (Overpass API)", "url": "https://overpass-api.de/",
+     "status": "Retrieved: one query per state / union territory (36)", "used": true,
+     "licence": "ODbL 1.0 — attribution: © OpenStreetMap contributors",
+     "note": "Category A only: locations and tags. Coverage is volunteer-mapped and incomplete."},
+    {"name": "Bureau of Energy Efficiency — EV Yatra", "url": "https://evyatra.beeindia.gov.in/",
+     "status": "Not reachable: connection timed out from this machine and from a separate fetcher on 2026-12-25", "used": false,
+     "licence": "Not verified", "note": "No documented public download or API could be confirmed. Undocumented internal endpoints were not used."},
+    {"name": "NITI Aayog — e-AMRIT", "url": "https://e-amrit.niti.gov.in/",
+     "status": "Not reachable: connection timed out on 2026-12-25", "used": false,
+     "licence": "Not verified", "note": "Portal is informational; no station-level public dataset was confirmed."},
+    {"name": "Open Government Data Platform (data.gov.in)", "url": "https://www.data.gov.in/",
+     "status": "Reachable, but dataset pages render with JavaScript and the data API needs a registered key", "used": false,
+     "licence": "GODL-India (where published)",
+     "note": "Registering an account was not done without the owner's approval. Published EV tables are usually state-level counts, not station coordinates."},
+    {"name": "Charging operator APIs (OCPI / operator apps)", "url": "",
+     "status": "Not public", "used": false, "licence": "Proprietary",
+     "note": "Would provide Category B real operational data; requires partnership agreements."}
+  ]
+}
