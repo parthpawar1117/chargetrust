@@ -23,6 +23,7 @@ from src.config import DATA
 from src.national.normalise import COMPAT_UNKNOWN, CONNECTOR_CHOICES, compatible, filter_stations
 from src.national.local_world import build_local
 from src.national import corridor as cor
+from src.national.gaps import city_gaps, nearest_neighbour_km
 
 st.set_page_config(page_title="ChargeTrust", page_icon="⚡", layout="wide")
 
@@ -256,6 +257,18 @@ with tab_nat:
             st.plotly_chart(fig, width="stretch")
         st.caption("Coverage reflects what volunteers have mapped in OpenStreetMap, not the true number of chargers. "
                    "A listed station is not necessarily operational.")
+        st.markdown("#### Backup coverage: where a failed charger leaves drivers stranded")
+        g = city_gaps(nat, backup_km=5, min_stations=5)
+        nn = nearest_neighbour_km(nat)
+        k2 = st.columns(3)
+        with k2[0]: card("Isolated stations", f"{np.mean(nn > 5):.0%}", "no other mapped station within 5 km")
+        with k2[1]: card("Median distance to next station", f"{np.nanmedian(nn):.1f} km", "nationwide")
+        with k2[2]: card("Cities analysed", f"{len(g)}", "with at least 5 mapped stations")
+        st.dataframe(g.head(15).rename(columns={"stations": "Stations", "median_nn_km": "Median km to next station",
+                                                "isolated": "Isolated", "isolated_share": "Isolated share"}),
+                     hide_index=True, width="stretch")
+        st.caption("Cities with the highest share of stations that have no mapped backup within 5 km. "
+                   "Sparse mapping is not proof that chargers are absent.")
 
 with tab_exp:
     if nat is None:
