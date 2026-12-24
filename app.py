@@ -14,6 +14,7 @@ import streamlit as st
 from src.config import MODELS, REPORTS, SCENARIOS
 from src.evaluation import run_request
 from src.cascade import knock_out
+from src.data_confidence import documentation
 from src.feature_engineering import build_world, station_history
 from src.pipeline import load_scenario, load_stations
 from src.recommendation_engine import STRATEGY_LABELS, Recommender
@@ -182,6 +183,8 @@ scored = rec.score(lat, lon, t0)
 if region != "Pune demo":
     comp = compatible(stations.set_index("station_id").loc[scored.station_id].reset_index(), want_conn) if want_conn else None
     scored["compatibility"] = comp.to_numpy() if comp is not None else "No connector filter"
+_srow = stations.set_index("station_id")
+scored["map_data"] = [documentation(_srow.loc[i])["label"] for i in scored.station_id]
 cats = rec.categories(scored)
 best = scored.iloc[0]
 nearest = scored.loc[scored.travel_min.idxmin()]
@@ -303,6 +306,11 @@ with tab_rec:
              f"{best.travel_min:.0f} min drive · {best.p_up:.0%} likely working · wait ≈ {best.wait_pred:.0f} min<br/>"
              f"<b style='color:{GREEN}'>Expected to start charging in ≈ {best.expected_min:.0f} min</b> · "
              f"confidence {best.confidence}", best=True)
+        doc = documentation(_srow.loc[best.station_id])
+        st.markdown(f'<span class="ct-badge sim">P(working) {best.p_up:.0%} · simulated</span>'
+                    f'<span class="ct-badge real">Map data: {doc["label"]} · real</span>', unsafe_allow_html=True)
+        st.caption(f"Map data known: {', '.join(doc['known']) or 'nothing'}; missing: {', '.join(doc['missing']) or 'nothing'}. "
+                   f"{doc['note']}")
         st.write("")
         st.markdown(f'<div class="ct-explain">{rec.explain(scored)}</div>', unsafe_allow_html=True)
         st.write("")
@@ -361,12 +369,13 @@ with tab_rec:
                    "Simulated (Category C).")
 
     st.markdown("#### Ranked stations")
-    show = scored.head(12)[["name", "km", "travel_min", "p_up", "wait_pred", "expected_min", "confidence", "reported"]
-                           + (["compatibility"] if "compatibility" in scored else [])]
+    show = scored.head(12)[["name", "km", "travel_min", "p_up", "wait_pred", "expected_min", "confidence", "reported",
+                            "map_data"] + (["compatibility"] if "compatibility" in scored else [])]
     st.dataframe(show.rename(columns={"name": "Station", "km": "km", "travel_min": "Drive (min)", "p_up": "P(working)",
                                       "wait_pred": "Pred. wait (min)", "expected_min": "Expected to charge (min)",
                                       "confidence": "Confidence", "reported": "Operator feed (simulated)",
-                                      "compatibility": "Connector compatibility"}),
+                                      "compatibility": "Connector compatibility",
+                                      "map_data": "Map data (real)"}),
                  hide_index=True, width="stretch",
                  column_config={"P(working)": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1),
                                 "km": st.column_config.NumberColumn(format="%.1f"),
