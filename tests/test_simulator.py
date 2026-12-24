@@ -75,3 +75,10 @@ def test_network_has_every_station_and_scenario_label():
     assert (snaps["scenario"] == "A_normal").all()
     assert (snaps["data_origin"] == "simulated").all()
     assert len(params) == 2
+
+
+def test_longer_sessions_mean_longer_queues():
+    p = _params(ports=1, arrivals_per_day=20, downtime=0.02)
+    short, _ = simulate_station(p, days=20, seed=9, duration_scale=0.6)
+    long_, _ = simulate_station(p, days=20, seed=9, duration_scale=1.6)
+    assert long_["virtual_wait"].mean() > short["virtual_wait"].mean()

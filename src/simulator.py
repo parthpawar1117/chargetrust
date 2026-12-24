@@ -102,10 +102,10 @@ def _offline_reports(p, downs, rng):
     return rep
 
 
-def _service_times(n, rng):
+def _service_times(n, rng, scale=1.0):
     s2 = np.log(1 + (SESSION_SD / SESSION_MEAN) ** 2)
     mu = np.log(SESSION_MEAN) - s2 / 2
-    return np.clip(rng.lognormal(mu, np.sqrt(s2), n), 10, 150)
+    return np.clip(rng.lognormal(mu, np.sqrt(s2), n) * scale, 10, 150 * scale)
 
 
 def _virtual_wait(t, ports, busy_ends, queue):
@@ -118,12 +118,13 @@ def _virtual_wait(t, ports, busy_ends, queue):
 
 
 def simulate_station(p: StationParams, days: float = DAYS, seed: int = 0, peak_boost: float = 1.0,
-                     spike_days=frozenset(), forced_outages=(), snapshot_min: int = SNAPSHOT_MIN):
+                     spike_days=frozenset(), forced_outages=(), snapshot_min: int = SNAPSHOT_MIN,
+                     duration_scale: float = 1.0):
     """Return (snapshots, sessions) DataFrames for one station."""
     rng = np.random.default_rng(seed)
     horizon = days * 1440.0
     arr = _arrivals(p, horizon, rng, peak_boost, spike_days)
-    durs = _service_times(len(arr), rng)
+    durs = _service_times(len(arr), rng, duration_scale)
     downs = _down_intervals(p, horizon, rng, forced_outages)
     offline = _offline_reports(p, downs, rng)
 
@@ -236,7 +237,8 @@ def simulate_network(stations: pd.DataFrame, scenario: str, days: float = DAYS, 
     snaps, sess = [], []
     for i, p in enumerate(params):
         s, se = simulate_station(p, days=days, seed=cfg["seed"] * 1000 + i, peak_boost=cfg["peak_boost"],
-                                 spike_days=spikes, forced_outages=forced[p.station_id])
+                                 spike_days=spikes, forced_outages=forced[p.station_id],
+                                 duration_scale=cfg.get("duration_scale", 1.0))
         snaps.append(s); sess.append(se)
     snaps = pd.concat(snaps, ignore_index=True)
     sess = pd.concat(sess, ignore_index=True)
