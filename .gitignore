@@ -10,3 +10,4 @@ data/processed/*.csv.gz
 *.log
 .DS_Store
 .playwright-mcp/
+data/raw/osm/IN-*.json
