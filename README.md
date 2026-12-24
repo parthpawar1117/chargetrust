@@ -7,7 +7,7 @@ soonest. For every station it predicts whether the charger will work when you ar
 and how long the queue will be, then ranks stations by expected minutes until
 charging starts instead of by distance.
 
-Built by team **Without You** for the Smart Mobility Innovation Challenge 2026
+Built by team **Without You** (Parth Pawar, team leader; Anton Raj; Megh Vyas) for the Smart Mobility Innovation Challenge 2026
 (EV Club, ITSS and IEEE Student Branch, Army Institute of Technology, Pune),
 problem statement 1: smart EV charging slot recommendation.
 
