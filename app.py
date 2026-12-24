@@ -252,7 +252,7 @@ with tab_nat:
         with k[2]: card("Cities / towns", f"{q['cities_represented']:,}", "tagged or nearest place")
         with k[3]: card("Known operator", f"{q['share_with_operator']:.0%}", f"{q['unique_stations'] - q['missing']['operator']:,} stations")
         with k[4]: card("Known connectors", f"{q['share_with_connector_info']:.0%}", f"{q['unique_stations'] - q['missing']['connector_info']:,} stations")
-        with k[5]: card("Operational status", "Unknown", f"for all {q['unique_stations']:,} · no public feed")
+        with k[5]: card("Status known", "0%", f"operational status for all {q['unique_stations']:,} · no public feed")
         st.write("")
         a, b = st.columns([1.5, 1])
         with a:
