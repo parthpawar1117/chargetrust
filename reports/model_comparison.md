@@ -9,53 +9,53 @@ window (days 25.5-30). Station locations are real (OpenStreetMap); station behav
 
 | Strategy | Mean min to charge | Median | P90 | Failed arrivals | Regret vs oracle |
 | --- | --- | --- | --- | --- | --- |
-| Nearest station | 12.98 | 6.24 | 23.95 | 19.7% | 6.27 |
-| Nearest reported available | 11.69 | 6.12 | 22.67 | 11.8% | 4.99 |
-| Queue-length rule | 7.92 | 5.86 | 14.71 | 13.6% | 1.22 |
-| Erlang-C queue model | 9.92 | 6.87 | 18.63 | 13.0% | 3.22 |
-| ChargeTrust | 7.82 | 5.9 | 14.28 | 10.8% | 1.11 |
+| Nearest station | 15.11 | 8.86 | 29.0 | 21.1% | 5.99 |
+| Nearest reported available | 14.16 | 8.6 | 28.36 | 12.9% | 5.04 |
+| Queue-length rule | 10.24 | 8.18 | 19.27 | 13.9% | 1.12 |
+| Erlang-C queue model | 12.79 | 9.29 | 24.4 | 12.8% | 3.67 |
+| ChargeTrust | 10.04 | 8.13 | 19.08 | 11.6% | 0.92 |
 
-ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -5.16 [-6.55, -3.83]; Nearest reported available -3.88 [-4.9, -2.83]; Queue-length rule -0.1 [-0.61, 0.42]; Erlang-C queue model -2.11 [-2.87, -1.34]
-ChargeTrust prediction MAE (predicted vs actual minutes): 2.18
+ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -5.07 [-6.39, -3.88]; Nearest reported available -4.12 [-5.21, -3.11]; Queue-length rule -0.2 [-0.5, 0.06]; Erlang-C queue model -2.75 [-3.42, -2.16]
+ChargeTrust prediction MAE (predicted vs actual minutes): 2.15
 
 ### B_moderate
 
 | Strategy | Mean min to charge | Median | P90 | Failed arrivals | Regret vs oracle |
 | --- | --- | --- | --- | --- | --- |
-| Nearest station | 24.14 | 8.79 | 56.32 | 46.7% | 15.86 |
-| Nearest reported available | 17.18 | 8.2 | 35.44 | 26.1% | 8.9 |
-| Queue-length rule | 13.85 | 7.42 | 22.7 | 29.3% | 5.57 |
-| Erlang-C queue model | 14.99 | 8.47 | 26.46 | 26.1% | 6.71 |
-| ChargeTrust | 12.75 | 7.4 | 21.38 | 22.2% | 4.47 |
+| Nearest station | 29.58 | 11.3 | 74.44 | 48.9% | 18.43 |
+| Nearest reported available | 18.64 | 10.73 | 36.66 | 28.2% | 7.49 |
+| Queue-length rule | 17.28 | 10.32 | 30.35 | 30.7% | 6.14 |
+| Erlang-C queue model | 17.62 | 11.45 | 33.06 | 26.4% | 6.48 |
+| ChargeTrust | 16.69 | 10.27 | 27.32 | 25.9% | 5.55 |
 
-ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -11.39 [-14.15, -8.76]; Nearest reported available -4.43 [-6.16, -2.69]; Queue-length rule -1.1 [-2.61, 0.4]; Erlang-C queue model -2.24 [-3.9, -0.64]
-ChargeTrust prediction MAE (predicted vs actual minutes): 6.01
+ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -12.89 [-15.78, -10.23]; Nearest reported available -1.95 [-3.44, -0.55]; Queue-length rule -0.59 [-1.97, 0.79]; Erlang-C queue model -0.93 [-2.52, 0.66]
+ChargeTrust prediction MAE (predicted vs actual minutes): 7.38
 
 ### C_high
 
 | Strategy | Mean min to charge | Median | P90 | Failed arrivals | Regret vs oracle |
 | --- | --- | --- | --- | --- | --- |
-| Nearest station | 38.72 | 9.6 | 180.0 | 53.5% | 29.73 |
-| Nearest reported available | 22.72 | 8.72 | 44.45 | 41.1% | 13.73 |
-| Queue-length rule | 23.7 | 8.6 | 39.06 | 43.5% | 14.71 |
-| Erlang-C queue model | 18.93 | 9.76 | 34.23 | 38.6% | 9.94 |
-| ChargeTrust | 14.12 | 8.81 | 23.72 | 28.5% | 5.12 |
+| Nearest station | 48.49 | 13.33 | 180.0 | 55.7% | 36.56 |
+| Nearest reported available | 32.19 | 12.18 | 100.0 | 44.0% | 20.25 |
+| Queue-length rule | 33.05 | 12.13 | 180.0 | 46.2% | 21.12 |
+| Erlang-C queue model | 27.7 | 13.49 | 48.72 | 41.0% | 15.77 |
+| ChargeTrust | 20.65 | 11.76 | 31.81 | 34.2% | 8.72 |
 
-ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -24.6 [-28.19, -21.09]; Nearest reported available -8.61 [-11.07, -6.31]; Queue-length rule -9.59 [-12.26, -7.02]; Erlang-C queue model -4.81 [-6.82, -2.82]
-ChargeTrust prediction MAE (predicted vs actual minutes): 6.71
+ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -27.84 [-31.97, -23.74]; Nearest reported available -11.54 [-14.71, -8.25]; Queue-length rule -12.4 [-15.68, -9.09]; Erlang-C queue model -7.05 [-9.92, -4.18]
+ChargeTrust prediction MAE (predicted vs actual minutes): 10.54
 
 ### D_peak
 
 | Strategy | Mean min to charge | Median | P90 | Failed arrivals | Regret vs oracle |
 | --- | --- | --- | --- | --- | --- |
-| Nearest station | 17.41 | 7.14 | 48.12 | 19.8% | 9.86 |
-| Nearest reported available | 16.51 | 6.98 | 46.58 | 10.8% | 8.96 |
-| Queue-length rule | 9.24 | 6.51 | 17.9 | 13.4% | 1.69 |
-| Erlang-C queue model | 12.17 | 7.64 | 25.9 | 10.6% | 4.62 |
-| ChargeTrust | 8.89 | 6.63 | 17.33 | 10.1% | 1.34 |
+| Nearest station | 19.7 | 9.63 | 49.3 | 19.8% | 9.54 |
+| Nearest reported available | 18.51 | 9.5 | 46.09 | 10.9% | 8.35 |
+| Queue-length rule | 12.14 | 8.91 | 23.53 | 12.5% | 1.99 |
+| Erlang-C queue model | 14.82 | 10.32 | 30.32 | 10.1% | 4.66 |
+| ChargeTrust | 11.96 | 8.9 | 22.52 | 9.5% | 1.8 |
 
-ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -8.52 [-10.27, -6.83]; Nearest reported available -7.63 [-9.23, -6.12]; Queue-length rule -0.35 [-1.02, 0.35]; Erlang-C queue model -3.28 [-4.17, -2.41]
-ChargeTrust prediction MAE (predicted vs actual minutes): 2.55
+ChargeTrust minus baseline, mean minutes (95% bootstrap CI): Nearest station -7.74 [-9.38, -6.22]; Nearest reported available -6.55 [-8.03, -5.11]; Queue-length rule -0.19 [-0.75, 0.45]; Erlang-C queue model -2.86 [-3.71, -2.01]
+ChargeTrust prediction MAE (predicted vs actual minutes): 3.35
 
 ## Model A: P(working on arrival), test set
 

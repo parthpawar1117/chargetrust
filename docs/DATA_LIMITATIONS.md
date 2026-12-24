@@ -17,4 +17,4 @@
    simulator, not real-world national accuracy.
 7. **Assumed port counts.** Where OSM has no `capacity`, 2 ports are assumed for simulation
    (flagged `ports_assumed`).
-8. **Drive times are estimates.** Straight-line distance × 1.35 at fixed speeds; no routing.
+8. **Drive times are partly estimated.** Pune distances are real road km (OSRM); speeds are fixed assumptions, not live traffic. Outside Pune, straight-line × 1.35 is used and labelled.

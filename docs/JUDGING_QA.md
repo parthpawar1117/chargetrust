@@ -3,7 +3,7 @@
 Answers use only measured numbers from `reports/` and `data/metadata/`.
 
 **1. How is ChargeTrust different from Google Maps or an operator app?**
-They show where chargers are and what the operator reports. ChargeTrust predicts whether a charger will work when you arrive and how long the queue will be, then ranks by expected minutes until charging starts. In the benchmark, "nearest station that the feed says is available", which is what those apps effectively offer, took 17.2 min on average under moderate outages; ChargeTrust took 12.8.
+They show where chargers are and what the operator reports. ChargeTrust predicts whether a charger will work when you arrive and how long the queue will be, then ranks by expected minutes until charging starts. In the benchmark, "nearest station that the feed says is available", which is what those apps effectively offer, took 18.6 min on average under moderate outages; ChargeTrust took 16.7 (real Pune road distances).
 
 **2. How do you know a charger is actually operational?**
 We do not, and we never claim to. Operational status is "Unknown" for every real station. P(working) is a prediction from observable signals, and in this prototype those signals come from a simulator.
@@ -30,7 +30,7 @@ Inside the simulator we have exact ground truth, so we measure everything agains
 The ranking prices in the risk: expected minutes include (1 − P) × the cost of falling back to the next station. Every pick shows a confidence label and a plain-language reason. In the benchmark, a driver who reaches a dead charger re-plans, and that cost is counted.
 
 **10. Does ChargeTrust always win?**
-No. It has the lowest mean in all four Pune scenarios and is significantly faster than nearest, nearest-available and Erlang-C everywhere. Against the queue-length rule it is significantly better only under high outages (−9.6 min, CI −12.3 to −7.0); elsewhere the difference is within noise.
+No. It has the lowest mean in all four Pune scenarios and is significantly faster than nearest and nearest-available everywhere, and than Erlang-C in three of four. Against the queue-length rule it is significantly better only under high outages (−12.4 min, CI −15.7 to −9.1); elsewhere the difference is within noise.
 
 **11. How does this scale to other Indian cities?**
 The national dataset covers every state and union territory where OpenStreetMap has chargers. In India mode the app simulates behaviour for the 40 nearest real stations to any point. `reports/generalisation.md` measures how the Pune-trained models hold up on other cities' layouts and on changed configurations.
@@ -42,7 +42,7 @@ Through OCPI, the open protocol operators use to share location and per-connecto
 The app needs no live API at demo time: stations, models and simulation are local. In production, a stale feed is exactly what the model is built to doubt. Minutes since the last session started is the strongest signal when the feed lies.
 
 **14. How do you calculate expected charging-start time?**
-Drive time + P(working) × predicted wait + (1 − P(working)) × fallback. Drive time is straight-line km × 1.35 at 24 km/h off-peak or 15 km/h at peak. Fallback is the best next station from there.
+Drive time + P(working) × predicted wait + (1 − P(working)) × fallback. Drive time is real road km (OSRM on OpenStreetMap roads) at 24 km/h off-peak or 15 km/h at peak; the speeds are assumptions. Fallback is the best next station from there.
 
 **15. What are the model's limitations?**
 It is trained on simulated data, not real telemetry. Drive times are not routed. Waits are mostly zero, so a few long queues drive the errors. OSM coverage is incomplete. The demo default is a chosen illustrative case.
@@ -94,3 +94,6 @@ Each pick shows a conformal upper bound: "at most X minutes in at least 90% of c
 
 **31. What does the corridor view prove?**
 It shows where OpenStreetMap has no mapped charger near the highway, using real road geometry and real mapped stations. A gap there is a mapping gap, not proof that no charger exists, and it says nothing about whether mapped chargers work.
+
+**32. Which parts are real and which are simulated?**
+Real: station locations, operators and connector tags (OpenStreetMap), and road distances (OSRM on OpenStreetMap roads, median 1.38× the straight line in Pune). Simulated: demand, queues, outages and the operator-feed status, because no Indian operator publishes live status openly. The model is built to take a real OCPI feed in place of the simulated one.

@@ -11,213 +11,213 @@
   "summary": {
     "A_normal": {
       "chargetrust": {
-        "mean_minutes": 7.82,
-        "median_minutes": 5.9,
-        "p90_minutes": 14.28,
-        "failed_arrival_rate": 0.108,
-        "reliability": 0.892,
-        "mean_attempts": 1.125,
-        "mean_regret": 1.11,
+        "mean_minutes": 10.04,
+        "median_minutes": 8.13,
+        "p90_minutes": 19.08,
+        "failed_arrival_rate": 0.116,
+        "reliability": 0.884,
+        "mean_attempts": 1.127,
+        "mean_regret": 0.92,
         "n": 1000,
-        "prediction_mae": 2.18
+        "prediction_mae": 2.15
       },
       "erlang_c": {
-        "mean_minutes": 9.92,
-        "median_minutes": 6.87,
-        "p90_minutes": 18.63,
-        "failed_arrival_rate": 0.13,
-        "reliability": 0.87,
-        "mean_attempts": 1.142,
-        "mean_regret": 3.22,
+        "mean_minutes": 12.79,
+        "median_minutes": 9.29,
+        "p90_minutes": 24.4,
+        "failed_arrival_rate": 0.128,
+        "reliability": 0.872,
+        "mean_attempts": 1.141,
+        "mean_regret": 3.67,
         "n": 1000
       },
       "nearest": {
-        "mean_minutes": 12.98,
-        "median_minutes": 6.24,
-        "p90_minutes": 23.95,
-        "failed_arrival_rate": 0.197,
-        "reliability": 0.803,
-        "mean_attempts": 1.243,
-        "mean_regret": 6.27,
+        "mean_minutes": 15.11,
+        "median_minutes": 8.86,
+        "p90_minutes": 29.0,
+        "failed_arrival_rate": 0.211,
+        "reliability": 0.789,
+        "mean_attempts": 1.257,
+        "mean_regret": 5.99,
         "n": 1000
       },
       "nearest_available": {
-        "mean_minutes": 11.69,
-        "median_minutes": 6.12,
-        "p90_minutes": 22.67,
-        "failed_arrival_rate": 0.118,
-        "reliability": 0.882,
-        "mean_attempts": 1.134,
-        "mean_regret": 4.99,
+        "mean_minutes": 14.16,
+        "median_minutes": 8.6,
+        "p90_minutes": 28.36,
+        "failed_arrival_rate": 0.129,
+        "reliability": 0.871,
+        "mean_attempts": 1.146,
+        "mean_regret": 5.04,
         "n": 1000
       },
       "queue_rule": {
-        "mean_minutes": 7.92,
-        "median_minutes": 5.86,
-        "p90_minutes": 14.71,
-        "failed_arrival_rate": 0.136,
-        "reliability": 0.864,
-        "mean_attempts": 1.152,
-        "mean_regret": 1.22,
+        "mean_minutes": 10.24,
+        "median_minutes": 8.18,
+        "p90_minutes": 19.27,
+        "failed_arrival_rate": 0.139,
+        "reliability": 0.861,
+        "mean_attempts": 1.159,
+        "mean_regret": 1.12,
         "n": 1000
       }
     },
     "B_moderate": {
       "chargetrust": {
-        "mean_minutes": 12.75,
-        "median_minutes": 7.4,
-        "p90_minutes": 21.38,
-        "failed_arrival_rate": 0.222,
-        "reliability": 0.778,
-        "mean_attempts": 1.286,
-        "mean_regret": 4.47,
+        "mean_minutes": 16.69,
+        "median_minutes": 10.27,
+        "p90_minutes": 27.32,
+        "failed_arrival_rate": 0.259,
+        "reliability": 0.741,
+        "mean_attempts": 1.323,
+        "mean_regret": 5.55,
         "n": 1000,
-        "prediction_mae": 6.01
+        "prediction_mae": 7.38
       },
       "erlang_c": {
-        "mean_minutes": 14.99,
-        "median_minutes": 8.47,
-        "p90_minutes": 26.46,
-        "failed_arrival_rate": 0.261,
-        "reliability": 0.739,
-        "mean_attempts": 1.335,
-        "mean_regret": 6.71,
+        "mean_minutes": 17.62,
+        "median_minutes": 11.45,
+        "p90_minutes": 33.06,
+        "failed_arrival_rate": 0.264,
+        "reliability": 0.736,
+        "mean_attempts": 1.332,
+        "mean_regret": 6.48,
         "n": 1000
       },
       "nearest": {
-        "mean_minutes": 24.14,
-        "median_minutes": 8.79,
-        "p90_minutes": 56.32,
-        "failed_arrival_rate": 0.467,
-        "reliability": 0.533,
-        "mean_attempts": 1.626,
-        "mean_regret": 15.86,
+        "mean_minutes": 29.58,
+        "median_minutes": 11.3,
+        "p90_minutes": 74.44,
+        "failed_arrival_rate": 0.489,
+        "reliability": 0.511,
+        "mean_attempts": 1.69,
+        "mean_regret": 18.43,
         "n": 1000
       },
       "nearest_available": {
-        "mean_minutes": 17.18,
-        "median_minutes": 8.2,
-        "p90_minutes": 35.44,
-        "failed_arrival_rate": 0.261,
-        "reliability": 0.739,
-        "mean_attempts": 1.323,
-        "mean_regret": 8.9,
+        "mean_minutes": 18.64,
+        "median_minutes": 10.73,
+        "p90_minutes": 36.66,
+        "failed_arrival_rate": 0.282,
+        "reliability": 0.718,
+        "mean_attempts": 1.349,
+        "mean_regret": 7.49,
         "n": 1000
       },
       "queue_rule": {
-        "mean_minutes": 13.85,
-        "median_minutes": 7.42,
-        "p90_minutes": 22.7,
-        "failed_arrival_rate": 0.293,
-        "reliability": 0.707,
-        "mean_attempts": 1.367,
-        "mean_regret": 5.57,
+        "mean_minutes": 17.28,
+        "median_minutes": 10.32,
+        "p90_minutes": 30.35,
+        "failed_arrival_rate": 0.307,
+        "reliability": 0.693,
+        "mean_attempts": 1.385,
+        "mean_regret": 6.14,
         "n": 1000
       }
     },
     "C_high": {
       "chargetrust": {
-        "mean_minutes": 14.12,
-        "median_minutes": 8.81,
-        "p90_minutes": 23.72,
-        "failed_arrival_rate": 0.285,
-        "reliability": 0.715,
-        "mean_attempts": 1.358,
-        "mean_regret": 5.12,
+        "mean_minutes": 20.65,
+        "median_minutes": 11.76,
+        "p90_minutes": 31.81,
+        "failed_arrival_rate": 0.342,
+        "reliability": 0.658,
+        "mean_attempts": 1.45,
+        "mean_regret": 8.72,
         "n": 1000,
-        "prediction_mae": 6.71
+        "prediction_mae": 10.54
       },
       "erlang_c": {
-        "mean_minutes": 18.93,
-        "median_minutes": 9.76,
-        "p90_minutes": 34.23,
-        "failed_arrival_rate": 0.386,
-        "reliability": 0.614,
-        "mean_attempts": 1.516,
-        "mean_regret": 9.94,
+        "mean_minutes": 27.7,
+        "median_minutes": 13.49,
+        "p90_minutes": 48.72,
+        "failed_arrival_rate": 0.41,
+        "reliability": 0.59,
+        "mean_attempts": 1.579,
+        "mean_regret": 15.77,
         "n": 1000
       },
       "nearest": {
-        "mean_minutes": 38.72,
-        "median_minutes": 9.6,
+        "mean_minutes": 48.49,
+        "median_minutes": 13.33,
         "p90_minutes": 180.0,
-        "failed_arrival_rate": 0.535,
-        "reliability": 0.465,
-        "mean_attempts": 1.828,
-        "mean_regret": 29.73,
+        "failed_arrival_rate": 0.557,
+        "reliability": 0.443,
+        "mean_attempts": 1.918,
+        "mean_regret": 36.56,
         "n": 1000
       },
       "nearest_available": {
-        "mean_minutes": 22.72,
-        "median_minutes": 8.72,
-        "p90_minutes": 44.45,
-        "failed_arrival_rate": 0.411,
-        "reliability": 0.589,
-        "mean_attempts": 1.568,
-        "mean_regret": 13.73,
+        "mean_minutes": 32.19,
+        "median_minutes": 12.18,
+        "p90_minutes": 100.0,
+        "failed_arrival_rate": 0.44,
+        "reliability": 0.56,
+        "mean_attempts": 1.641,
+        "mean_regret": 20.25,
         "n": 1000
       },
       "queue_rule": {
-        "mean_minutes": 23.7,
-        "median_minutes": 8.6,
-        "p90_minutes": 39.06,
-        "failed_arrival_rate": 0.435,
-        "reliability": 0.565,
-        "mean_attempts": 1.617,
-        "mean_regret": 14.71,
+        "mean_minutes": 33.05,
+        "median_minutes": 12.13,
+        "p90_minutes": 180.0,
+        "failed_arrival_rate": 0.462,
+        "reliability": 0.538,
+        "mean_attempts": 1.675,
+        "mean_regret": 21.12,
         "n": 1000
       }
     },
     "D_peak": {
       "chargetrust": {
-        "mean_minutes": 8.89,
-        "median_minutes": 6.63,
-        "p90_minutes": 17.33,
+        "mean_minutes": 11.96,
+        "median_minutes": 8.9,
+        "p90_minutes": 22.52,
+        "failed_arrival_rate": 0.095,
+        "reliability": 0.905,
+        "mean_attempts": 1.11,
+        "mean_regret": 1.8,
+        "n": 1000,
+        "prediction_mae": 3.35
+      },
+      "erlang_c": {
+        "mean_minutes": 14.82,
+        "median_minutes": 10.32,
+        "p90_minutes": 30.32,
         "failed_arrival_rate": 0.101,
         "reliability": 0.899,
         "mean_attempts": 1.112,
-        "mean_regret": 1.34,
-        "n": 1000,
-        "prediction_mae": 2.55
-      },
-      "erlang_c": {
-        "mean_minutes": 12.17,
-        "median_minutes": 7.64,
-        "p90_minutes": 25.9,
-        "failed_arrival_rate": 0.106,
-        "reliability": 0.894,
-        "mean_attempts": 1.115,
-        "mean_regret": 4.62,
+        "mean_regret": 4.66,
         "n": 1000
       },
       "nearest": {
-        "mean_minutes": 17.41,
-        "median_minutes": 7.14,
-        "p90_minutes": 48.12,
+        "mean_minutes": 19.7,
+        "median_minutes": 9.63,
+        "p90_minutes": 49.3,
         "failed_arrival_rate": 0.198,
         "reliability": 0.802,
-        "mean_attempts": 1.229,
-        "mean_regret": 9.86,
+        "mean_attempts": 1.239,
+        "mean_regret": 9.54,
         "n": 1000
       },
       "nearest_available": {
-        "mean_minutes": 16.51,
-        "median_minutes": 6.98,
-        "p90_minutes": 46.58,
-        "failed_arrival_rate": 0.108,
-        "reliability": 0.892,
-        "mean_attempts": 1.114,
-        "mean_regret": 8.96,
+        "mean_minutes": 18.51,
+        "median_minutes": 9.5,
+        "p90_minutes": 46.09,
+        "failed_arrival_rate": 0.109,
+        "reliability": 0.891,
+        "mean_attempts": 1.118,
+        "mean_regret": 8.35,
         "n": 1000
       },
       "queue_rule": {
-        "mean_minutes": 9.24,
-        "median_minutes": 6.51,
-        "p90_minutes": 17.9,
-        "failed_arrival_rate": 0.134,
-        "reliability": 0.866,
-        "mean_attempts": 1.146,
-        "mean_regret": 1.69,
+        "mean_minutes": 12.14,
+        "median_minutes": 8.91,
+        "p90_minutes": 23.53,
+        "failed_arrival_rate": 0.125,
+        "reliability": 0.875,
+        "mean_attempts": 1.141,
+        "mean_regret": 1.99,
         "n": 1000
       }
     }
@@ -225,121 +225,121 @@
   "chargetrust_minus_baseline": {
     "A_normal": {
       "nearest": {
-        "mean_diff_minutes": -5.16,
+        "mean_diff_minutes": -5.07,
         "ci95": [
-          -6.55,
-          -3.83
+          -6.39,
+          -3.88
         ]
       },
       "nearest_available": {
-        "mean_diff_minutes": -3.88,
+        "mean_diff_minutes": -4.12,
         "ci95": [
-          -4.9,
-          -2.83
+          -5.21,
+          -3.11
         ]
       },
       "queue_rule": {
-        "mean_diff_minutes": -0.1,
+        "mean_diff_minutes": -0.2,
         "ci95": [
-          -0.61,
-          0.42
+          -0.5,
+          0.06
         ]
       },
       "erlang_c": {
-        "mean_diff_minutes": -2.11,
+        "mean_diff_minutes": -2.75,
         "ci95": [
-          -2.87,
-          -1.34
+          -3.42,
+          -2.16
         ]
       }
     },
     "B_moderate": {
       "nearest": {
-        "mean_diff_minutes": -11.39,
+        "mean_diff_minutes": -12.89,
         "ci95": [
-          -14.15,
-          -8.76
+          -15.78,
+          -10.23
         ]
       },
       "nearest_available": {
-        "mean_diff_minutes": -4.43,
+        "mean_diff_minutes": -1.95,
         "ci95": [
-          -6.16,
-          -2.69
+          -3.44,
+          -0.55
         ]
       },
       "queue_rule": {
-        "mean_diff_minutes": -1.1,
+        "mean_diff_minutes": -0.59,
         "ci95": [
-          -2.61,
-          0.4
+          -1.97,
+          0.79
         ]
       },
       "erlang_c": {
-        "mean_diff_minutes": -2.24,
+        "mean_diff_minutes": -0.93,
         "ci95": [
-          -3.9,
-          -0.64
+          -2.52,
+          0.66
         ]
       }
     },
     "C_high": {
       "nearest": {
-        "mean_diff_minutes": -24.6,
+        "mean_diff_minutes": -27.84,
         "ci95": [
-          -28.19,
-          -21.09
+          -31.97,
+          -23.74
         ]
       },
       "nearest_available": {
-        "mean_diff_minutes": -8.61,
+        "mean_diff_minutes": -11.54,
         "ci95": [
-          -11.07,
-          -6.31
+          -14.71,
+          -8.25
         ]
       },
       "queue_rule": {
-        "mean_diff_minutes": -9.59,
+        "mean_diff_minutes": -12.4,
         "ci95": [
-          -12.26,
-          -7.02
+          -15.68,
+          -9.09
         ]
       },
       "erlang_c": {
-        "mean_diff_minutes": -4.81,
+        "mean_diff_minutes": -7.05,
         "ci95": [
-          -6.82,
-          -2.82
+          -9.92,
+          -4.18
         ]
       }
     },
     "D_peak": {
       "nearest": {
-        "mean_diff_minutes": -8.52,
+        "mean_diff_minutes": -7.74,
         "ci95": [
-          -10.27,
-          -6.83
+          -9.38,
+          -6.22
         ]
       },
       "nearest_available": {
-        "mean_diff_minutes": -7.63,
+        "mean_diff_minutes": -6.55,
         "ci95": [
-          -9.23,
-          -6.12
+          -8.03,
+          -5.11
         ]
       },
       "queue_rule": {
-        "mean_diff_minutes": -0.35,
+        "mean_diff_minutes": -0.19,
         "ci95": [
-          -1.02,
-          0.35
+          -0.75,
+          0.45
         ]
       },
       "erlang_c": {
-        "mean_diff_minutes": -3.28,
+        "mean_diff_minutes": -2.86,
         "ci95": [
-          -4.17,
-          -2.41
+          -3.71,
+          -2.01
         ]
       }
     }

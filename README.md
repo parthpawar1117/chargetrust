@@ -53,24 +53,30 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TECHNICAL_DOCUMENTA
 
 Pre-registered plan: [reports/eval_plan.md](reports/eval_plan.md). 1,000 identical
 requests per scenario; a driver who hits a dead charger re-plans with the same strategy.
+Drive distances are **real road km** (OSRM on OpenStreetMap roads, cached); speeds are
+documented assumptions. The earlier straight-line run is kept in
+[reports/v1_straight_line/](reports/v1_straight_line/).
 
 Mean minutes from decision to charge start (lower is better):
 
 | Strategy | A normal | B moderate | C high outages | D peak |
 | --- | --- | --- | --- | --- |
-| Nearest station | 12.98 | 24.14 | 38.72 | 17.41 |
-| Nearest reported available | 11.69 | 17.18 | 22.72 | 16.51 |
-| Queue-length rule | 7.92 | 13.85 | 23.70 | 9.24 |
-| Erlang-C | 9.92 | 14.99 | 18.93 | 12.17 |
-| **ChargeTrust** | **7.82** | **12.75** | **14.12** | **8.89** |
+| Nearest station | 15.11 | 29.58 | 48.49 | 19.70 |
+| Nearest reported available | 14.16 | 18.64 | 32.19 | 18.51 |
+| Queue-length rule | 10.24 | 17.28 | 33.05 | 12.14 |
+| Erlang-C | 12.79 | 17.62 | 27.70 | 14.82 |
+| **ChargeTrust** | **10.04** | **16.69** | **20.65** | **11.96** |
 
-Share of requests that reached a dead charger: ChargeTrust 10.8% / 22.2% / 28.5% / 10.1%
-versus 11.8% / 26.1% / 41.1% / 10.8% for "nearest reported available".
+Share of requests that reached a dead charger: ChargeTrust 11.6% / 25.9% / 34.2% / 9.5%
+versus 12.9% / 28.2% / 44.0% / 10.9% for "nearest reported available".
 
-- ChargeTrust is significantly faster (paired bootstrap 95% CI excludes 0) than nearest,
-  nearest-available and Erlang-C in all four scenarios.
+- ChargeTrust has the lowest mean in every scenario. It is significantly faster (paired
+  bootstrap 95% CI excludes 0) than nearest and nearest-available in all four, and than
+  Erlang-C in A, C and D (B: −0.9 min, CI −2.5 to 0.7, within noise).
 - Against the queue-length rule it is significantly faster only under high outages
-  (−9.6 min, CI −12.3 to −7.0); in A, B and D the difference is within noise.
+  (−12.4 min, CI −15.7 to −9.1); in A, B and D the difference is within noise.
+- Measured on Pune's roads, road distance is a median 1.38× the straight line
+  (10th–90th percentile 1.18–1.82×).
 - Model A test ROC-AUC 0.902 (operator feed alone 0.726), Brier 0.110.
 - Model B test RMSE 19.8 min vs 21.5 for the best baseline; on MAE it is slightly worse
   than the queue rule (6.83 vs 6.67) because most true waits are zero.
@@ -143,7 +149,8 @@ pytest -v
 
 - Station behaviour is simulated; absolute minutes depend on documented assumptions.
 - OpenStreetMap maps only part of Pune's network (42 stations), and 23 have no port count.
-- Drive times are straight-line × 1.35 at fixed speeds, not routed.
+- Drive distances are real road km in the Pune pilot (OSRM); speeds are fixed assumptions
+  (24 km/h off-peak, 15 km/h peak), not live traffic.
 - The demo default (Pimpri, day 27, 15:30) is a chosen illustrative case; use the
   benchmark for averages.
 

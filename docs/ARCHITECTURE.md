@@ -20,7 +20,7 @@ flowchart LR
 ## Data flow for one recommendation
 
 1. The driver picks a start point, time, charge need and risk preference.
-2. For every station: drive time from straight-line distance × 1.35 at a peak or
+2. For every station: drive time from real road km (cached OSRM matrix; straight-line × 1.35 only as a labelled fallback) at a peak or
    off-peak speed.
 3. Features at decision time t0: operator feed status and busy ports, minutes since the
    station last started a session, session starts in the last 2 h, share of the last
