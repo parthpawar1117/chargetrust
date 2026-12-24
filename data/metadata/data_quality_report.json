@@ -1,0 +1,75 @@
+{
+  "generated_on": "2026-12-25",
+  "total_source_records": 679,
+  "exact_duplicate_ids": 0,
+  "valid_records": 679,
+  "probable_duplicates_merged": 11,
+  "unique_stations": 668,
+  "states_represented": 23,
+  "cities_represented": 202,
+  "missing": {
+    "name": 495,
+    "operator": 318,
+    "connector_info": 617,
+    "power": 624,
+    "city": 5
+  },
+  "share_with_operator": 0.524,
+  "share_with_connector_info": 0.0763,
+  "share_with_power": 0.0659,
+  "operational_status": {
+    "Unknown": 668
+  },
+  "verification_status": {
+    "OSM mapped": 668
+  },
+  "source_distribution": {
+    "OpenStreetMap": 668
+  },
+  "state_distribution": {
+    "Delhi": 194,
+    "Kerala": 117,
+    "Tamil Nadu": 83,
+    "Maharashtra": 76,
+    "Karnataka": 66,
+    "Andhra Pradesh": 33,
+    "West Bengal": 25,
+    "Uttar Pradesh": 24,
+    "Haryana": 10,
+    "Gujarat": 6,
+    "Rajasthan": 6,
+    "Telangana": 6,
+    "Madhya Pradesh": 5,
+    "Goa": 4,
+    "Jharkhand": 3,
+    "Odisha": 2,
+    "Uttarakhand": 2,
+    "Andaman and Nicobar Islands": 1,
+    "Bihar": 1,
+    "Himachal Pradesh": 1,
+    "Jammu and Kashmir": 1,
+    "Punjab": 1,
+    "Puducherry": 1
+  },
+  "conflicting_records": "Not applicable: one source (OpenStreetMap) was retrievable; cross-source conflicts need a second source.",
+  "city_assignment": {
+    "nearest": 650,
+    "addr:city": 13,
+    "unassigned": 5
+  },
+  "states_with_zero_stations": [
+    "Arunachal Pradesh",
+    "Assam",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Ladakh",
+    "Lakshadweep",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Sikkim",
+    "Tripura"
+  ]
+}

@@ -1,0 +1,208 @@
+state,city,stations
+Delhi,New Delhi,103
+Delhi,Delhi,41
+Karnataka,Bengaluru,37
+Delhi,Noida,29
+Kerala,Kalamassery,20
+Maharashtra,Pimpri-Chinchwad,20
+Delhi,Delhi Cantonment,17
+Andhra Pradesh,Maharani Peta,12
+Tamil Nadu,Coimbatore,11
+Karnataka,Devanahalli,9
+Kerala,Ernakulam,9
+Tamil Nadu,Karamadai,9
+Haryana,Gurgaon,8
+Kerala,Thrippunithura,7
+Kerala,Palakkad,7
+Maharashtra,Anandnagar,7
+Tamil Nadu,Mettupalayam,7
+Maharashtra,Khadki,6
+Maharashtra,Wagholi,5
+Kerala,Angamaly,5
+Maharashtra,Chandrapur,5
+Tamil Nadu,coimbatore,5
+Tamil Nadu,Krishnagiri,4
+Karnataka,Sarjapura,4
+Kerala,Aluva,4
+Kerala,Thiruvananthapuram,4
+West Bengal,Kolkata,4
+West Bengal,New Town,4
+Kerala,Kottayam,4
+Andhra Pradesh,Vizianagaram,4
+Andhra Pradesh,Govada,4
+Maharashtra,,3
+Maharashtra,Nashik,3
+Andhra Pradesh,Vijayawada,3
+Kerala,Adoor,3
+Jharkhand,Ranchi,3
+Maharashtra,Mumbai,3
+Tamil Nadu,Omalur,3
+Tamil Nadu,Mahabalipuram,3
+West Bengal,Siliguri,3
+West Bengal,South Dumdum,3
+West Bengal,Ghuni,3
+West Bengal,Jalpaiguri,3
+Uttar Pradesh,Ghaziabad,3
+Uttar Pradesh,Noida,3
+Tamil Nadu,Perundurai,3
+Tamil Nadu,Chennai,3
+Tamil Nadu,Auroville,3
+Kerala,Thengana,3
+Madhya Pradesh,Indore,3
+Kerala,Perumbavoor,3
+Maharashtra,Navi Mumbai,3
+Karnataka,Vijayapura,2
+Kerala,Cherthala,2
+Kerala,Kalady,2
+Andhra Pradesh,Tagarapuvalasa,2
+Andhra Pradesh,Rajanagaram,2
+Kerala,Haripad,2
+Kerala,Kochi,2
+Kerala,Kottarakkara,2
+Kerala,Mannuthy,2
+Kerala,Kunnamkulam,2
+Goa,Mapusa,2
+Gujarat,Vadodara,2
+Delhi,Gurgaon,2
+Karnataka,Electronic City,2
+Karnataka,Mysuru,2
+Uttar Pradesh,Kanpur,2
+Uttar Pradesh,Dankaur,2
+Uttar Pradesh,Raya,2
+Uttar Pradesh,GREATER NOIDA,2
+Tamil Nadu,Karaikudi,2
+Maharashtra,Ashta,2
+Rajasthan,Sikar,2
+Maharashtra,Pune,2
+Maharashtra,Dhayari,2
+Kerala,Venjaramoodu,2
+Maharashtra,Alibag,2
+Tamil Nadu,Komarapalayam,2
+Kerala,Ponnani,2
+Kerala,Pathanamthitta,2
+Kerala,Vadakkenchery,2
+Kerala,Thrissur,2
+Tamil Nadu,Vadalur,2
+Telangana,Hyderabad,2
+Tamil Nadu,Tindivanam,2
+Tamil Nadu,Pollachi,2
+Kerala,Ambalappuzha,1
+Kerala,Alappuzha,1
+Karnataka,Wadi,1
+Karnataka,Yadgiri,1
+Kerala,Kozhikode,1
+Kerala,Koduvally,1
+Kerala,Kollam,1
+Kerala,Kottiyam,1
+Kerala,North Paravur,1
+Kerala,Neyyatinkara,1
+Kerala,Muvattupuzha,1
+Kerala,Munnar,1
+Gujarat,Dhandhuka,1
+Goa,Margao,1
+Jammu and Kashmir,Pampore,1
+Himachal Pradesh,Naggar,1
+Karnataka,Belagavi,1
+Haryana,Sonipat,1
+Karnataka,Hoskote,1
+Karnataka,Hosapete,1
+Karnataka,Hubli,1
+Karnataka,Nagamangala,1
+Karnataka,Ramanagara,1
+Karnataka,Sirsi,1
+Delhi,Loni,1
+Goa,Cuncolim,1
+Delhi,Najafgarh,1
+Haryana,Pinjore,1
+Andaman and Nicobar Islands,,1
+Andhra Pradesh,Tadigadapa,1
+Andhra Pradesh,Visakhapatnam,1
+Bihar,Purnia,1
+Andhra Pradesh,Kurnool,1
+Andhra Pradesh,Jaggayyapeta,1
+Andhra Pradesh,Ibrahimpatnam,1
+Andhra Pradesh,Garividi,1
+Kerala,Changanassery,1
+Kerala,Balaramapuram,1
+Kerala,Engapuzha,1
+Kerala,Irinjalakuda,1
+Karnataka,Surathkal,1
+Gujarat,Palanpur,1
+Gujarat,Gandhinagar,1
+Gujarat,Mota Chiloda,1
+Madhya Pradesh,Chikhli,1
+Kerala,Wadakkancherry,1
+Madhya Pradesh,Ichhawar,1
+Maharashtra,Chhatrapati Sambhajinagar,1
+Maharashtra,Karad,1
+Maharashtra,Kadegaon,1
+Maharashtra,Dapoli,1
+Kerala,Pathanapuram,1
+Kerala,Thriprayar,1
+Kerala,Thiruvalla,1
+Kerala,Sultan Bathery,1
+Kerala,Shoranur,1
+Tamil Nadu,Chithode,1
+Tamil Nadu,Batlagundu,1
+Tamil Nadu,Alandur,1
+Tamil Nadu,Avinashi,1
+Rajasthan,Chhapoli,1
+Rajasthan,Jaisalmer,1
+Rajasthan,Jodhpur,1
+Rajasthan,Nagaur,1
+Punjab,Phagwara,1
+Puducherry,Oulgaret,1
+Odisha,Gopalpur,1
+Odisha,Bhubaneshwar,1
+Maharashtra,Sinnar,1
+Maharashtra,Satara,1
+Maharashtra,Uran,1
+Maharashtra,Thane,1
+Maharashtra,Sangamner,1
+Maharashtra,Manchar,1
+Maharashtra,Nagpur,1
+Maharashtra,Panvel,1
+Kerala,Peermade,1
+Kerala,Pattambi,1
+Kerala,Puthukkad,1
+Kerala,Valakom,1
+Maharashtra,Akkalkot,1
+Tamil Nadu,Pallikonda,1
+Tamil Nadu,Pallavaram,1
+Tamil Nadu,Madurai,1
+Tamil Nadu,Parassala,1
+Tamil Nadu,Madhavaram,1
+Tamil Nadu,Madukkarai,1
+Tamil Nadu,Kariamangalam,1
+Telangana,Chityal,1
+Tamil Nadu,Yercaud,1
+Tamil Nadu,Udhagamandalam,1
+Tamil Nadu,Uthangarai,1
+Tamil Nadu,Tiruvannamalai,1
+Tamil Nadu,Salem,1
+Tamil Nadu,Sankagiri,1
+Tamil Nadu,Shoolagiri,1
+Tamil Nadu,Perur,1
+Tamil Nadu,Rasipuram,1
+Tamil Nadu,Coonoor,1
+Tamil Nadu,Maduravoyal,1
+Uttar Pradesh,Etmadpur,1
+Telangana,Nakrekal,1
+Telangana,Suryapet,1
+Telangana,Secunderabad,1
+Uttar Pradesh,Naini,1
+Uttar Pradesh,Muzaffarnagar,1
+Uttar Pradesh,Lucknow,1
+Uttar Pradesh,Fatehabad,1
+Uttar Pradesh,Agra,1
+Uttar Pradesh,Aligarh,1
+Uttar Pradesh,Chandpur,1
+Uttar Pradesh,Varanasi,1
+West Bengal,Dum Dum,1
+West Bengal,Darjeeling,1
+West Bengal,Bardhaman,1
+Uttarakhand,Roorkee,1
+Uttarakhand,Dehradun,1
+Uttar Pradesh,,1
+West Bengal,Howrah,1
+West Bengal,Maheshtala,1

@@ -1,0 +1,23 @@
+state,city,stations,median_nn_km,isolated,isolated_share
+Maharashtra,Wagholi,5,0.01,1,0.2
+Maharashtra,Khadki,6,0.57,1,0.167
+Kerala,Kalamassery,20,0.63,1,0.05
+Karnataka,Bengaluru,37,0.68,1,0.027
+Tamil Nadu,Coimbatore,11,2.37,0,0.0
+Maharashtra,Chandrapur,5,2.14,0,0.0
+Kerala,Thrippunithura,7,1.68,0,0.0
+Maharashtra,Anandnagar,7,1.18,0,0.0
+Kerala,Angamaly,5,1.16,0,0.0
+Kerala,Palakkad,7,0.84,0,0.0
+Tamil Nadu,coimbatore,5,0.8,0,0.0
+Kerala,Ernakulam,9,0.59,0,0.0
+Andhra Pradesh,Maharani Peta,12,0.5,0,0.0
+Delhi,Delhi Cantonment,17,0.37,0,0.0
+Maharashtra,Pimpri-Chinchwad,20,0.34,0,0.0
+Karnataka,Devanahalli,9,0.26,0,0.0
+Tamil Nadu,Mettupalayam,7,0.24,0,0.0
+Haryana,Gurgaon,8,0.17,0,0.0
+Tamil Nadu,Karamadai,9,0.16,0,0.0
+Delhi,New Delhi,103,0.14,0,0.0
+Delhi,Delhi,41,0.0,0,0.0
+Delhi,Noida,29,0.0,0,0.0

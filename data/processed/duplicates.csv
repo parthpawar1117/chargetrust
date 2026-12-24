@@ -1,0 +1,12 @@
+source_id,duplicate_of,distance_m,name_similarity,reason
+osm/node/13639965597,osm/node/13314245144,0.7,,"1 m apart, same operator, one record has no name"
+osm/node/6404118988,osm/node/6404118987,18.3,,"18 m apart, same operator, one record has no name"
+osm/node/9952802374,osm/node/9952802373,9.2,,"9 m apart, same operator, one record has no name"
+osm/node/11083172401,osm/node/11083172400,7.1,,"7 m apart, same operator, one record has no name"
+osm/node/13624573656,osm/node/13624573647,4.0,,"4 m apart, same operator, one record has no name"
+osm/way/1318570393,osm/node/14506082206,0.3,,"0 m apart, same operator, one record has no name"
+osm/node/12534184756,osm/node/12534145133,0.0,1.0,"0 m apart, names match (similarity 1.00), operators do not conflict"
+osm/node/13277046525,osm/node/13277046524,2.5,1.0,"2 m apart, names match (similarity 1.00), operators do not conflict"
+osm/way/1510242804,osm/node/13805934243,1.7,,"2 m apart, same operator, one record has no name"
+osm/node/13775144101,osm/node/13775144001,21.2,,"21 m apart, same operator, one record has no name"
+osm/node/14401068296,osm/node/14401068295,9.2,1.0,"9 m apart, names match (similarity 1.00), operators do not conflict"

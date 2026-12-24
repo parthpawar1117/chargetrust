@@ -1,0 +1,24 @@
+state_iso,state,stations,with_operator,with_connectors,with_power,cities
+IN-DL,Delhi,194,60,2,1,7
+IN-KL,Kerala,117,70,7,1,47
+IN-TN,Tamil Nadu,83,62,28,32,37
+IN-MH,Maharashtra,76,58,7,2,25
+IN-KA,Karnataka,66,34,2,2,16
+IN-AP,Andhra Pradesh,33,27,1,1,12
+IN-WB,West Bengal,25,4,0,0,11
+IN-UP,Uttar Pradesh,24,9,1,2,15
+IN-HR,Haryana,10,3,0,0,3
+IN-TS,Telangana,6,5,0,0,5
+IN-RJ,Rajasthan,6,5,0,0,5
+IN-GJ,Gujarat,6,4,1,1,5
+IN-MP,Madhya Pradesh,5,1,0,0,3
+IN-GA,Goa,4,0,0,0,3
+IN-JH,Jharkhand,3,3,0,0,1
+IN-UK,Uttarakhand,2,2,0,0,2
+IN-OD,Odisha,2,2,2,2,2
+IN-AN,Andaman and Nicobar Islands,1,0,0,0,0
+IN-BR,Bihar,1,0,0,0,1
+IN-HP,Himachal Pradesh,1,0,0,0,1
+IN-JK,Jammu and Kashmir,1,1,0,0,1
+IN-PB,Punjab,1,0,0,0,1
+IN-PY,Puducherry,1,0,0,0,1

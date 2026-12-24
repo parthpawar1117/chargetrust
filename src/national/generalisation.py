@@ -29,10 +29,20 @@ CONFIGS = {
 STRATS = ["nearest_available", "queue_rule", "chargetrust"]
 
 
-def pick_cities(st: pd.DataFrame, k: int = 4, min_stations: int = 25, exclude=("Pune", "Pimpri-Chinchwad", "Pimpri")):
+def pick_cities(st: pd.DataFrame, k: int = 4, min_stations: int = 15, min_sep_km: float = 50.0,
+                exclude=("Pune", "Pimpri-Chinchwad", "Pimpri")):
+    """Largest mapped cities outside the Pune pilot, at least min_sep_km apart (distinct metros)."""
+    from src.recommendation_engine import haversine_km
     c = st[st.city.notna() & ~st.city.isin(exclude)].groupby("city").agg(n=("station_id", "size"),
                                                                            lat=("lat", "median"), lon=("lon", "median"))
-    return c[c.n >= min_stations].sort_values("n", ascending=False).head(k)
+    c = c[c.n >= min_stations].sort_values("n", ascending=False)
+    chosen = []
+    for name, r in c.iterrows():
+        if all(haversine_km(r.lat, r.lon, c.loc[o, "lat"], c.loc[o, "lon"]) >= min_sep_km for o in chosen):
+            chosen.append(name)
+        if len(chosen) == k:
+            break
+    return c.loc[chosen]
 
 
 def main(n_requests: int = 300):
