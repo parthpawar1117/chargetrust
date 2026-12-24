@@ -65,4 +65,10 @@ in any scenario, that result is reported as is.
 
 ## Change log
 
-(none yet)
+- 2026-12-25, before the end-to-end evaluation: the wait model is selected by
+  validation RMSE instead of MAE. Reason: the ranker needs expected (mean) minutes;
+  83% of true waits are zero, so MAE favours a near-zero median predictor that
+  under-estimates queues. MAE is still reported for every model.
+- 2026-12-25: Erlang-C is applied only where utilisation < 0.9. Above that the
+  steady-state formula produced waits of 10^14 minutes; those cases use the
+  historical mean wait instead.

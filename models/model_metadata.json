@@ -1,0 +1,71 @@
+{
+  "trained_at": "2026-12-24T18:48:30+00:00",
+  "data_origin": "simulated behaviour on 42 real OpenStreetMap station locations",
+  "features": [
+    "rep_available",
+    "rep_occupied",
+    "rep_offline",
+    "busy_share",
+    "ports",
+    "mins_since_start",
+    "starts_last_2h",
+    "offline_share_24h",
+    "hour_sin",
+    "hour_cos",
+    "weekend",
+    "horizon",
+    "hist_offline_share",
+    "hist_starts_per_day",
+    "hist_wait_hour",
+    "hist_load_hour"
+  ],
+  "examples": {
+    "train": 240000,
+    "val": 60000,
+    "test": 60000
+  },
+  "windows_days": {
+    "history": [
+      0,
+      10.5
+    ],
+    "train": [
+      10.5,
+      21
+    ],
+    "val": [
+      21,
+      25.5
+    ],
+    "test": [
+      25.5,
+      30
+    ]
+  },
+  "scenarios": [
+    "A_normal",
+    "B_moderate",
+    "C_high",
+    "D_peak",
+    "E_multi_failure",
+    "F_demand_spike"
+  ],
+  "wait_model_chosen": "gbm",
+  "wait_val_mae": {
+    "gbm": 6.813,
+    "hist_mean": 9.505,
+    "queue_rule": 6.611,
+    "erlang_c": 12.405
+  },
+  "wait_val_rmse": {
+    "gbm": 19.358,
+    "hist_mean": 23.564,
+    "queue_rule": 21.275,
+    "erlang_c": 30.166
+  },
+  "wait_selection_metric": "validation RMSE",
+  "feed_rule_rates": {
+    "0": 0.8174,
+    "1": 0.163
+  }
+}
