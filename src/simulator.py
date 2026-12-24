@@ -213,8 +213,8 @@ def draw_params(stations: pd.DataFrame, cfg: dict, rng) -> list[StationParams]:
         out.append(StationParams(
             station_id=row.station_id, ports=int(row.sim_ports),
             arrivals_per_day=7.0 * int(row.sim_ports) * pop * cfg["demand"],
-            downtime=u, mttr_h=float(rng.lognormal(np.log(4.0), 0.5)),
-            detect_delay_h=2.5, feed_broken=bool(rng.random() < 0.15)))
+            downtime=u, mttr_h=float(rng.lognormal(np.log(cfg.get("mttr_h", 4.0)), 0.5)),
+            detect_delay_h=cfg.get("detect_delay_h", 2.5), feed_broken=bool(rng.random() < cfg.get("feed_broken_p", 0.15))))
     return out
 
 

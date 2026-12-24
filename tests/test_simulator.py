@@ -82,3 +82,12 @@ def test_longer_sessions_mean_longer_queues():
     short, _ = simulate_station(p, days=20, seed=9, duration_scale=0.6)
     long_, _ = simulate_station(p, days=20, seed=9, duration_scale=1.6)
     assert long_["virtual_wait"].mean() > short["virtual_wait"].mean()
+
+
+def test_feed_and_repair_assumptions_can_be_overridden():
+    from src.simulator import simulate_network
+    st = pd.DataFrame({"station_id": ["a", "b", "c"], "lat": [18.5, 18.51, 18.52], "lon": [73.8] * 3, "sim_ports": [2] * 3})
+    _, _, p = simulate_network(st, "B_moderate", days=2, overrides={"feed_broken_p": 1.0, "detect_delay_h": 0.5, "mttr_h": 1.0})
+    assert p.feed_broken.all() and (p.detect_delay_h == 0.5).all()
+    _, _, d = simulate_network(st, "B_moderate", days=2)
+    assert (d.detect_delay_h == 2.5).all()
