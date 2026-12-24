@@ -1,0 +1,347 @@
+{
+  "requests_per_scenario": 1000,
+  "seed": 2026,
+  "scenarios": [
+    "A_normal",
+    "B_moderate",
+    "C_high",
+    "D_peak"
+  ],
+  "data_origin": "simulated behaviour on real OpenStreetMap station locations",
+  "summary": {
+    "A_normal": {
+      "chargetrust": {
+        "mean_minutes": 7.82,
+        "median_minutes": 5.9,
+        "p90_minutes": 14.28,
+        "failed_arrival_rate": 0.108,
+        "reliability": 0.892,
+        "mean_attempts": 1.125,
+        "mean_regret": 1.11,
+        "n": 1000,
+        "prediction_mae": 2.18
+      },
+      "erlang_c": {
+        "mean_minutes": 9.92,
+        "median_minutes": 6.87,
+        "p90_minutes": 18.63,
+        "failed_arrival_rate": 0.13,
+        "reliability": 0.87,
+        "mean_attempts": 1.142,
+        "mean_regret": 3.22,
+        "n": 1000
+      },
+      "nearest": {
+        "mean_minutes": 12.98,
+        "median_minutes": 6.24,
+        "p90_minutes": 23.95,
+        "failed_arrival_rate": 0.197,
+        "reliability": 0.803,
+        "mean_attempts": 1.243,
+        "mean_regret": 6.27,
+        "n": 1000
+      },
+      "nearest_available": {
+        "mean_minutes": 11.69,
+        "median_minutes": 6.12,
+        "p90_minutes": 22.67,
+        "failed_arrival_rate": 0.118,
+        "reliability": 0.882,
+        "mean_attempts": 1.134,
+        "mean_regret": 4.99,
+        "n": 1000
+      },
+      "queue_rule": {
+        "mean_minutes": 7.92,
+        "median_minutes": 5.86,
+        "p90_minutes": 14.71,
+        "failed_arrival_rate": 0.136,
+        "reliability": 0.864,
+        "mean_attempts": 1.152,
+        "mean_regret": 1.22,
+        "n": 1000
+      }
+    },
+    "B_moderate": {
+      "chargetrust": {
+        "mean_minutes": 12.75,
+        "median_minutes": 7.4,
+        "p90_minutes": 21.38,
+        "failed_arrival_rate": 0.222,
+        "reliability": 0.778,
+        "mean_attempts": 1.286,
+        "mean_regret": 4.47,
+        "n": 1000,
+        "prediction_mae": 6.01
+      },
+      "erlang_c": {
+        "mean_minutes": 14.99,
+        "median_minutes": 8.47,
+        "p90_minutes": 26.46,
+        "failed_arrival_rate": 0.261,
+        "reliability": 0.739,
+        "mean_attempts": 1.335,
+        "mean_regret": 6.71,
+        "n": 1000
+      },
+      "nearest": {
+        "mean_minutes": 24.14,
+        "median_minutes": 8.79,
+        "p90_minutes": 56.32,
+        "failed_arrival_rate": 0.467,
+        "reliability": 0.533,
+        "mean_attempts": 1.626,
+        "mean_regret": 15.86,
+        "n": 1000
+      },
+      "nearest_available": {
+        "mean_minutes": 17.18,
+        "median_minutes": 8.2,
+        "p90_minutes": 35.44,
+        "failed_arrival_rate": 0.261,
+        "reliability": 0.739,
+        "mean_attempts": 1.323,
+        "mean_regret": 8.9,
+        "n": 1000
+      },
+      "queue_rule": {
+        "mean_minutes": 13.85,
+        "median_minutes": 7.42,
+        "p90_minutes": 22.7,
+        "failed_arrival_rate": 0.293,
+        "reliability": 0.707,
+        "mean_attempts": 1.367,
+        "mean_regret": 5.57,
+        "n": 1000
+      }
+    },
+    "C_high": {
+      "chargetrust": {
+        "mean_minutes": 14.12,
+        "median_minutes": 8.81,
+        "p90_minutes": 23.72,
+        "failed_arrival_rate": 0.285,
+        "reliability": 0.715,
+        "mean_attempts": 1.358,
+        "mean_regret": 5.12,
+        "n": 1000,
+        "prediction_mae": 6.71
+      },
+      "erlang_c": {
+        "mean_minutes": 18.93,
+        "median_minutes": 9.76,
+        "p90_minutes": 34.23,
+        "failed_arrival_rate": 0.386,
+        "reliability": 0.614,
+        "mean_attempts": 1.516,
+        "mean_regret": 9.94,
+        "n": 1000
+      },
+      "nearest": {
+        "mean_minutes": 38.72,
+        "median_minutes": 9.6,
+        "p90_minutes": 180.0,
+        "failed_arrival_rate": 0.535,
+        "reliability": 0.465,
+        "mean_attempts": 1.828,
+        "mean_regret": 29.73,
+        "n": 1000
+      },
+      "nearest_available": {
+        "mean_minutes": 22.72,
+        "median_minutes": 8.72,
+        "p90_minutes": 44.45,
+        "failed_arrival_rate": 0.411,
+        "reliability": 0.589,
+        "mean_attempts": 1.568,
+        "mean_regret": 13.73,
+        "n": 1000
+      },
+      "queue_rule": {
+        "mean_minutes": 23.7,
+        "median_minutes": 8.6,
+        "p90_minutes": 39.06,
+        "failed_arrival_rate": 0.435,
+        "reliability": 0.565,
+        "mean_attempts": 1.617,
+        "mean_regret": 14.71,
+        "n": 1000
+      }
+    },
+    "D_peak": {
+      "chargetrust": {
+        "mean_minutes": 8.89,
+        "median_minutes": 6.63,
+        "p90_minutes": 17.33,
+        "failed_arrival_rate": 0.101,
+        "reliability": 0.899,
+        "mean_attempts": 1.112,
+        "mean_regret": 1.34,
+        "n": 1000,
+        "prediction_mae": 2.55
+      },
+      "erlang_c": {
+        "mean_minutes": 12.17,
+        "median_minutes": 7.64,
+        "p90_minutes": 25.9,
+        "failed_arrival_rate": 0.106,
+        "reliability": 0.894,
+        "mean_attempts": 1.115,
+        "mean_regret": 4.62,
+        "n": 1000
+      },
+      "nearest": {
+        "mean_minutes": 17.41,
+        "median_minutes": 7.14,
+        "p90_minutes": 48.12,
+        "failed_arrival_rate": 0.198,
+        "reliability": 0.802,
+        "mean_attempts": 1.229,
+        "mean_regret": 9.86,
+        "n": 1000
+      },
+      "nearest_available": {
+        "mean_minutes": 16.51,
+        "median_minutes": 6.98,
+        "p90_minutes": 46.58,
+        "failed_arrival_rate": 0.108,
+        "reliability": 0.892,
+        "mean_attempts": 1.114,
+        "mean_regret": 8.96,
+        "n": 1000
+      },
+      "queue_rule": {
+        "mean_minutes": 9.24,
+        "median_minutes": 6.51,
+        "p90_minutes": 17.9,
+        "failed_arrival_rate": 0.134,
+        "reliability": 0.866,
+        "mean_attempts": 1.146,
+        "mean_regret": 1.69,
+        "n": 1000
+      }
+    }
+  },
+  "chargetrust_minus_baseline": {
+    "A_normal": {
+      "nearest": {
+        "mean_diff_minutes": -5.16,
+        "ci95": [
+          -6.55,
+          -3.83
+        ]
+      },
+      "nearest_available": {
+        "mean_diff_minutes": -3.88,
+        "ci95": [
+          -4.9,
+          -2.83
+        ]
+      },
+      "queue_rule": {
+        "mean_diff_minutes": -0.1,
+        "ci95": [
+          -0.61,
+          0.42
+        ]
+      },
+      "erlang_c": {
+        "mean_diff_minutes": -2.11,
+        "ci95": [
+          -2.87,
+          -1.34
+        ]
+      }
+    },
+    "B_moderate": {
+      "nearest": {
+        "mean_diff_minutes": -11.39,
+        "ci95": [
+          -14.15,
+          -8.76
+        ]
+      },
+      "nearest_available": {
+        "mean_diff_minutes": -4.43,
+        "ci95": [
+          -6.16,
+          -2.69
+        ]
+      },
+      "queue_rule": {
+        "mean_diff_minutes": -1.1,
+        "ci95": [
+          -2.61,
+          0.4
+        ]
+      },
+      "erlang_c": {
+        "mean_diff_minutes": -2.24,
+        "ci95": [
+          -3.9,
+          -0.64
+        ]
+      }
+    },
+    "C_high": {
+      "nearest": {
+        "mean_diff_minutes": -24.6,
+        "ci95": [
+          -28.19,
+          -21.09
+        ]
+      },
+      "nearest_available": {
+        "mean_diff_minutes": -8.61,
+        "ci95": [
+          -11.07,
+          -6.31
+        ]
+      },
+      "queue_rule": {
+        "mean_diff_minutes": -9.59,
+        "ci95": [
+          -12.26,
+          -7.02
+        ]
+      },
+      "erlang_c": {
+        "mean_diff_minutes": -4.81,
+        "ci95": [
+          -6.82,
+          -2.82
+        ]
+      }
+    },
+    "D_peak": {
+      "nearest": {
+        "mean_diff_minutes": -8.52,
+        "ci95": [
+          -10.27,
+          -6.83
+        ]
+      },
+      "nearest_available": {
+        "mean_diff_minutes": -7.63,
+        "ci95": [
+          -9.23,
+          -6.12
+        ]
+      },
+      "queue_rule": {
+        "mean_diff_minutes": -0.35,
+        "ci95": [
+          -1.02,
+          0.35
+        ]
+      },
+      "erlang_c": {
+        "mean_diff_minutes": -3.28,
+        "ci95": [
+          -4.17,
+          -2.41
+        ]
+      }
+    }
+  }
+}

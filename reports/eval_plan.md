@@ -72,3 +72,9 @@ in any scenario, that result is reported as is.
 - 2026-12-25: Erlang-C is applied only where utilisation < 0.9. Above that the
   steady-state formula produced waits of 10^14 minutes; those cases use the
   historical mean wait instead.
+- 2026-12-25, decided before re-running: drive distances switch from straight-line x 1.35
+  to real road distances from the OSRM router on OpenStreetMap roads (station-to-station
+  matrix and every request origin, cached in `data/raw/routes/`). Speeds stay the same
+  documented assumptions (24 km/h off-peak, 15 km/h peak). The road-distance run becomes the
+  headline whatever it shows; the straight-line run stays published as v1
+  (`reports/v1_straight_line/`).
