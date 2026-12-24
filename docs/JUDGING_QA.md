@@ -82,3 +82,15 @@ Training takes about 30 s and the benchmark about 5 min on a laptop. `pytest` ru
 
 **27. What did you learn that surprised you?**
 The simple queue-length rule is hard to beat when outages are rare. ChargeTrust's edge grows as reliability drops, which is exactly the Indian situation the problem statement describes.
+
+**28. What happens if your recommended station also fails?**
+The recommendation tab has a failure-cascade toggle. It forces ChargeTrust's own pick offline without telling the feed, then replays every stop of the re-route. Because ranking already prices in fallback options, the second stop is usually close.
+
+**29. Can operators use this?**
+Yes. Alerting when P(working) drops while the feed still shows the charger as up catches outages the feed hides. On the held-out week it beat a "no session for N minutes" rule on precision and F1 in all four scenarios (F1 0.62 vs 0.50 under moderate outages). The idle rule has higher recall but raises far more false alarms (`reports/operator_alerts.md`).
+
+**30. How sure are you about the wait?**
+Each pick shows a conformal upper bound: "at most X minutes in at least 90% of cases". On the held-out week it covered 94.7%, which is conservative.
+
+**31. What does the corridor view prove?**
+It shows where OpenStreetMap has no mapped charger near the highway, using real road geometry and real mapped stations. A gap there is a mapping gap, not proof that no charger exists, and it says nothing about whether mapped chargers work.
