@@ -9,3 +9,4 @@ data/processed/*.parquet
 data/processed/*.csv.gz
 *.log
 .DS_Store
+.playwright-mcp/

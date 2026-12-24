@@ -26,7 +26,7 @@ st.markdown(f"""
   .block-container {{ padding-top: 1.6rem; max-width: 1400px; }}
   h1, h2, h3 {{ letter-spacing: -0.01em; }}
   .ct-hero {{ display:flex; align-items:baseline; gap:14px; margin-bottom:.2rem; }}
-  .ct-hero h1 {{ font-size: 2.3rem; margin:0; }}
+  .ct-hero h1 {{ font-size: 2.6rem !important; font-weight: 800 !important; margin:0; padding:0 !important; color:#E8EEF7; }}
   .ct-hero span {{ color:#93A1B8; font-size:1.05rem; }}
   .ct-badge {{ display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:600;
                border:1px solid #22304A; color:#93A1B8; margin-right:6px; }}
@@ -99,7 +99,7 @@ def station_map(scored, origin, best_id, nearest_id):
                   get_position="[lon, lat]", get_fill_color=[110, 168, 254], get_radius=200, pickable=True),
     ]
     view = pdk.ViewState(latitude=origin[0], longitude=origin[1], zoom=11.2, pitch=0)
-    st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="dark",
+    st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style=pdk.map_styles.CARTO_DARK,
                              tooltip={"html": "{tip}", "style": {"backgroundColor": CARD, "color": "#E8EEF7"}}),
                     height=470)
 
@@ -108,19 +108,21 @@ def station_map(scored, origin, best_id, nearest_id):
 st.sidebar.markdown("### ⚡ ChargeTrust")
 scenario = st.sidebar.selectbox("Simulation scenario", list(SCENARIOS), index=1,
                                 format_func=lambda s: s.split("_", 1)[0] + " · " + s.split("_", 1)[1].replace("_", " "))
-place = st.sidebar.selectbox("Starting point", list(PLACES) + ["Custom"], index=0)
+place = st.sidebar.selectbox("Starting point", list(PLACES) + ["Custom"], index=list(PLACES).index("Pimpri"))
 if place == "Custom":
     lat = st.sidebar.number_input("Latitude", 18.40, 18.75, 18.53, format="%.4f")
     lon = st.sidebar.number_input("Longitude", 73.70, 74.05, 73.85, format="%.4f")
 else:
     lat, lon = PLACES[place]
 day = st.sidebar.select_slider("Day (held-out test week)", options=[26, 27, 28, 29], value=27)
-hour = st.sidebar.slider("Time of day", 0.0, 23.5, 18.5, 0.5, format="%.1f h")
+hour = st.sidebar.slider("Time of day", 0.0, 23.5, 15.5, 0.5, format="%.1f h")
 need = st.sidebar.slider("Charge needed (kWh)", 5, 60, 25)
 pref = st.sidebar.radio("Travel preference", ["Balanced", "Avoid risk (urgent)", "Shortest trip"], index=0)
 urgency = {"Balanced": 1.0, "Avoid risk (urgent)": 1.6, "Shortest trip": 0.6}[pref]
 t0 = day * 1440 + hour * 60
-st.sidebar.caption("Station locations: OpenStreetMap (real). Station behaviour: simulated. "
+st.sidebar.caption("Default view is the seeded demo case (B · Pimpri · day 27 · 15:30), chosen to illustrate a "
+                   "re-route; averages over 1,000 requests are in Model intelligence. "
+                   "Station locations: OpenStreetMap (real). Station behaviour: simulated. "
                    "Start points are approximate locality centres.")
 
 am, wm = models()
