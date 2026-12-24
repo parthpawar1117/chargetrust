@@ -1,0 +1,114 @@
+{
+  "A_normal": {
+    "threshold_p_up": 0.8,
+    "idle_minutes": 180,
+    "chargetrust": {
+      "hidden_outages": 2139,
+      "flagged": 3196,
+      "true_alerts": 1307,
+      "precision": 0.4089,
+      "recall": 0.611,
+      "f1": 0.49
+    },
+    "idle_rule": {
+      "hidden_outages": 2139,
+      "flagged": 6651,
+      "true_alerts": 1312,
+      "precision": 0.1973,
+      "recall": 0.6134,
+      "f1": 0.2985
+    },
+    "feed_only": {
+      "hidden_outages": 2139,
+      "flagged": 0,
+      "true_alerts": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "B_moderate": {
+    "threshold_p_up": 0.7,
+    "idle_minutes": 60,
+    "chargetrust": {
+      "hidden_outages": 4031,
+      "flagged": 6110,
+      "true_alerts": 3164,
+      "precision": 0.5178,
+      "recall": 0.7849,
+      "f1": 0.624
+    },
+    "idle_rule": {
+      "hidden_outages": 4031,
+      "flagged": 10138,
+      "true_alerts": 3518,
+      "precision": 0.347,
+      "recall": 0.8727,
+      "f1": 0.4966
+    },
+    "feed_only": {
+      "hidden_outages": 4031,
+      "flagged": 0,
+      "true_alerts": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "C_high": {
+    "threshold_p_up": 0.65,
+    "idle_minutes": 60,
+    "chargetrust": {
+      "hidden_outages": 5495,
+      "flagged": 6725,
+      "true_alerts": 4451,
+      "precision": 0.6619,
+      "recall": 0.81,
+      "f1": 0.7285
+    },
+    "idle_rule": {
+      "hidden_outages": 5495,
+      "flagged": 10249,
+      "true_alerts": 5026,
+      "precision": 0.4904,
+      "recall": 0.9146,
+      "f1": 0.6385
+    },
+    "feed_only": {
+      "hidden_outages": 5495,
+      "flagged": 0,
+      "true_alerts": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "D_peak": {
+    "threshold_p_up": 0.7,
+    "idle_minutes": 120,
+    "chargetrust": {
+      "hidden_outages": 1858,
+      "flagged": 2211,
+      "true_alerts": 888,
+      "precision": 0.4016,
+      "recall": 0.4779,
+      "f1": 0.4365
+    },
+    "idle_rule": {
+      "hidden_outages": 1858,
+      "flagged": 7113,
+      "true_alerts": 1295,
+      "precision": 0.1821,
+      "recall": 0.697,
+      "f1": 0.2887
+    },
+    "feed_only": {
+      "hidden_outages": 1858,
+      "flagged": 0,
+      "true_alerts": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  }
+}

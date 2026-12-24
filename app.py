@@ -477,6 +477,18 @@ with tab_model:
                         f"({mm['erlang_c_applicable_share_test']:.0%} of test cases).")
             st.markdown(f"Training examples: {meta['examples']['train']:,} · validation {meta['examples']['val']:,} · "
                         f"test {meta['examples']['test']:,}. Data: {meta['data_origin']}.")
+    oa = REPORTS / "operator_alerts.json"
+    if oa.exists():
+        st.markdown("#### For operators: catching outages the status feed hides")
+        r = json.loads(oa.read_text(encoding="utf-8"))
+        st.dataframe(pd.DataFrame([{"Scenario": k, "Hidden outages": v["chargetrust"]["hidden_outages"],
+                                    "ChargeTrust precision": v["chargetrust"]["precision"],
+                                    "ChargeTrust recall": v["chargetrust"]["recall"], "ChargeTrust F1": v["chargetrust"]["f1"],
+                                    f"Idle-rule F1": v["idle_rule"]["f1"], "Idle-rule recall": v["idle_rule"]["recall"]}
+                                   for k, v in r.items()]), hide_index=True, width="stretch")
+        st.caption("Alert when P(working) drops below a validation-chosen threshold while the feed does not say offline. "
+                   "Higher precision and F1 than the 'no session for N minutes' rule; the idle rule has higher recall "
+                   "but many more false alarms. Simulated, held-out test window.")
 
 with tab_about:
     st.markdown("""
