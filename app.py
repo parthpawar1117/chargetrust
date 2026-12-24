@@ -22,6 +22,7 @@ from src.simulator import simulate_network
 from src.config import DATA
 from src.national.normalise import COMPAT_UNKNOWN, CONNECTOR_CHOICES, compatible, filter_stations
 from src.national.local_world import build_local
+from src.national import corridor as cor
 
 st.set_page_config(page_title="ChargeTrust", page_icon="⚡", layout="wide")
 
@@ -198,9 +199,9 @@ st.markdown(f'<span class="ct-badge real">Real · {len(stations)} OpenStreetMap 
             f'<span class="ct-badge">Scenario {scenario}</span>', unsafe_allow_html=True)
 st.write("")
 
-tab_nat, tab_exp, tab_rec, tab_cmp, tab_sim, tab_model, tab_about = st.tabs(
-    ["National overview", "Explore stations", "Smart recommendations", "Compare stations", "Simulation lab",
-     "Model intelligence", "Data quality"])
+tab_rec, tab_cor, tab_nat, tab_exp, tab_cmp, tab_sim, tab_model, tab_about = st.tabs(
+    ["Smart recommendations", "Highway corridors", "National overview", "Explore stations", "Compare stations",
+     "Simulation lab", "Model intelligence", "Data quality"])
 
 def national_map(df, view=None, height=520):
     df = df.copy()
@@ -287,6 +288,58 @@ with tab_exp:
             show = res[cols].iloc[(pg - 1) * per: pg * per].copy()
             show["connectors"] = show["connectors"].fillna("").replace("", COMPAT_UNKNOWN)
             st.dataframe(show, hide_index=True, width="stretch")
+
+with tab_cor:
+    if nat is None:
+        st.info("National dataset not built yet.")
+    else:
+        st.markdown('<span class="ct-badge real">Category A · real mapped stations and real road geometry</span>',
+                    unsafe_allow_html=True)
+        cc1, cc2 = st.columns([2, 1])
+        cname = cc1.selectbox("Corridor", list(cor.CORRIDORS), key="cor_name")
+        buf = cc2.select_slider("Search distance from the road", options=[2, 5, 10], value=5, format_func=lambda k: f"{k} km",
+                                key="cor_buf")
+        try:
+            route = cor.fetch_route(cname)
+        except Exception as exc:  # network unavailable and not cached
+            st.error(f"Route geometry unavailable: {exc}")
+            route = None
+        if route:
+            a_ = cor.analyse(nat, route, buffer_km=buf)
+            k = st.columns(5)
+            with k[0]: card("Road distance", f"{a_['route_km']:.0f} km", f"≈ {route['duration_min'] / 60:.1f} h drive (OSRM)")
+            with k[1]: card("Mapped stations on route", f"{a_['stations_within_buffer']}", f"within {buf} km of the road")
+            with k[2]: card("Longest mapped gap", f"{a_['longest_gap_km']:.0f} km", "between stations along the road")
+            with k[3]: card("Gaps over 50 km", f"{a_['gaps_over_50km']}", "stretches to plan around")
+            with k[4]: card("Low-coverage road", f"{a_['risky_km']:.0f} km", f"no mapped station within {buf} km, ≥ 20 km long")
+            pts, cs = a_["points"], a_["stations"]
+            path = pd.DataFrame({"path": [pts[["lon", "lat"]].to_numpy().tolist()]})
+            layers = [pdk.Layer("PathLayer", path, get_path="path", get_color=[120, 160, 255], width_min_pixels=3)]
+            if len(cs):
+                cs = cs.assign(tip=[f"<b>{(n if isinstance(n, str) else (o if isinstance(o, str) else 'Unnamed'))}</b>"
+                                    f"<br/>km {ak:.0f} along route · {ok:.1f} km off road<br/>Operational status: unknown"
+                                    for n, o, ak, ok in zip(cs["name"], cs["operator"], cs.along_km, cs.offset_km)])
+                layers.append(pdk.Layer("ScatterplotLayer", cs, get_position="[lon, lat]", get_fill_color=[46, 229, 157, 220],
+                                        get_radius=400, radius_min_pixels=4, pickable=True))
+            for r_ in a_["risky_stretches"]:
+                seg = pts[(pts.km >= r_["start_km"]) & (pts.km <= r_["end_km"])]
+                layers.append(pdk.Layer("PathLayer", pd.DataFrame({"path": [seg[["lon", "lat"]].to_numpy().tolist()]}),
+                                        get_path="path", get_color=[255, 90, 90], width_min_pixels=6))
+            view = pdk.ViewState(latitude=float(pts.lat.mean()), longitude=float(pts.lon.mean()),
+                                 zoom=8.3 if a_["route_km"] < 250 else 6.0)
+            st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style=pdk.map_styles.CARTO_DARK,
+                                     tooltip={"html": "{tip}", "style": {"backgroundColor": CARD, "color": "#E8EEF7"}}),
+                            height=460)
+            st.caption("Blue: road route. Red: stretches of 20 km or more with no mapped station within the search distance. "
+                       "Green: mapped stations.")
+            bk = cor.backups_along(nat, pts, buf)
+            fig = go.Figure(go.Scatter(x=pts.km, y=bk, mode="lines", line=dict(color=GREEN), fill="tozeroy"))
+            fig.update_layout(height=240, paper_bgcolor=NAVY, plot_bgcolor=NAVY, font_color="#E8EEF7",
+                              title=f"Mapped stations within {buf} km of each point on the road (backup options)",
+                              xaxis_title="km from origin", yaxis_title="stations", margin=dict(l=10, r=10, t=40, b=30))
+            st.plotly_chart(fig, width="stretch")
+            st.caption(f"Route: {route['source']}. A gap means no station is mapped in OpenStreetMap there, not proof "
+                       "that none exists. Whether the mapped stations work is unknown (no public real-time feed).")
 
 with tab_rec:
     c = st.columns(5)
