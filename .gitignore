@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+data/processed/*.parquet
+data/processed/*.csv.gz
+*.log
+.DS_Store
