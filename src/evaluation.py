@@ -37,7 +37,7 @@ def run_request(world, rec: Recommender, q, strategies, first_scores=None) -> di
     out = {}
     for strat in strategies:
         lat, lon, t, excl, attempts, failed = q.lat, q.lon, q.t0, set(), 0, False
-        minutes, first_choice, predicted = CAP_MIN, None, np.nan
+        minutes, first_choice, predicted, path = CAP_MIN, None, np.nan, []
         for attempt in range(MAX_ATTEMPTS):
             s = first if attempt == 0 else rec.score(lat, lon, t, exclude=frozenset(excl))
             if s.empty:
@@ -50,6 +50,8 @@ def run_request(world, rec: Recommender, q, strategies, first_scores=None) -> di
             i = ids.index(sid)
             t1 = t + float(row.travel_min)
             i1 = world.idx(t1)
+            path.append({"station_id": sid, "arrive_min": round(t1 - q.t0, 1), "working": bool(world.up[i, i1]),
+                         "wait_min": round(float(world.vw[i, i1]), 1) if world.up[i, i1] else None})
             if world.up[i, i1]:
                 minutes = t1 + float(world.vw[i, i1]) - q.t0
                 break
@@ -57,7 +59,8 @@ def run_request(world, rec: Recommender, q, strategies, first_scores=None) -> di
             excl.add(sid)
             lat, lon, t = float(rec.st.lat[i]), float(rec.st.lon[i]), t1
         out[strat] = {"minutes": min(minutes, CAP_MIN), "attempts": attempts, "failed_any": failed,
-                      "first_choice": first_choice, "predicted": predicted}
+                      "first_choice": first_choice, "predicted": predicted,
+                      "path": path}
     return out
 
 
