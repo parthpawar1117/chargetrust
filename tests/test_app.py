@@ -22,3 +22,11 @@ def test_india_mode_renders_or_explains():
     assert not at.exception
     # either a recommendation is shown or the user is told why not
     assert at.error or any("recommends" in m.value.lower() for m in at.markdown)
+
+
+def test_failure_cascade_toggle_renders():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300).run()
+    at.toggle[0].set_value(True).run()
+    assert not at.exception
+    assert any("with knock-out" in m.value for m in at.markdown)

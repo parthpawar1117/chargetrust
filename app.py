@@ -13,6 +13,7 @@ import streamlit as st
 
 from src.config import MODELS, REPORTS, SCENARIOS
 from src.evaluation import run_request
+from src.cascade import knock_out
 from src.feature_engineering import build_world, station_history
 from src.pipeline import load_scenario, load_stations
 from src.recommendation_engine import STRATEGY_LABELS, Recommender
@@ -332,6 +333,32 @@ with tab_rec:
                  f"({o['attempts']} stop{'s' if o['attempts'] > 1 else ''})", best=key == "chargetrust")
     st.caption("Ground truth from the simulator for this exact time and place. Predictions above were made "
                "without seeing it.")
+
+    st.markdown("#### Failure cascade: what if the recommended station also fails?")
+    kc = st.columns([1, 1, 2])
+    ko_hours = kc[0].select_slider("Outage length (assumption)", options=[1, 2, 4, 8], value=4, format_func=lambda h: f"{h} h")
+    ko_go = kc[1].toggle("Knock out the pick", value=False,
+                         help="Forces ChargeTrust's first choice down from now. The operator feed is not told.")
+    if ko_go:
+        ko_sid = out["chargetrust"]["path"][0]["station_id"]
+        w_ko = knock_out(world, ko_sid, t0, hours=ko_hours)
+        rec_ko = Recommender(w_ko, hist, stations, am, wm, urgency=urgency)
+        out_ko = run_request(w_ko, rec_ko, q, ["nearest_available", "chargetrust"], first_scores=scored)
+        names = scored.set_index("station_id")["name"]
+        def path_text(o):
+            steps = []
+            for k, stp in enumerate(o["path"], 1):
+                state = f"working, waited {stp['wait_min']:.0f} min" if stp["working"] else "dead, re-route"
+                steps.append(f"{k}. {names.get(stp['station_id'], stp['station_id'])} at +{stp['arrive_min']:.0f} min: {state}")
+            return "<br/>".join(steps) or "no reachable station"
+        pc = st.columns(2)
+        for col, key in zip(pc, ["nearest_available", "chargetrust"]):
+            with col:
+                card(STRATEGY_LABELS[key] + " (with knock-out)", f"{out_ko[key]['minutes']:.0f} min to charge",
+                     path_text(out_ko[key]), best=key == "chargetrust")
+        st.caption(f"Counterfactual: {names.get(ko_sid, ko_sid)} forced offline for {ko_hours} h from the request time "
+                   "while its feed still shows the old status. Drivers displaced from it are not added to other queues. "
+                   "Simulated (Category C).")
 
     st.markdown("#### Ranked stations")
     show = scored.head(12)[["name", "km", "travel_min", "p_up", "wait_pred", "expected_min", "confidence", "reported"]
