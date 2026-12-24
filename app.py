@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import pydeck as pdk
 import streamlit as st
 
-from src.config import MODELS, REPORTS, SCENARIOS
+from src.config import MODELS, PUNE_PLACES, REPORTS, SCENARIOS
 from src.evaluation import run_request
 from src.cascade import knock_out
 from src.data_confidence import documentation
@@ -47,11 +47,7 @@ st.markdown(f"""
   .ct-explain {{ border-left:4px solid {GREEN}; background:#0E1626; padding:12px 16px; border-radius:8px; color:#C9D3E3; }}
 </style>""", unsafe_allow_html=True)
 
-PLACES = {  # approximate locality centres, for picking a start point
-    "AIT Pune, Dighi": (18.6111, 73.8779), "Shivajinagar": (18.5308, 73.8475), "Hinjewadi Phase 1": (18.5913, 73.7389),
-    "Kharadi": (18.5515, 73.9348), "Kothrud": (18.5074, 73.8077), "Pune Railway Station": (18.5286, 73.8743),
-    "Pimpri": (18.6298, 73.7997), "Hadapsar": (18.5089, 73.9260),
-}
+PLACES = PUNE_PLACES  # approximate locality centres, for picking a start point
 
 
 @st.cache_resource
@@ -62,6 +58,16 @@ def models():
 @st.cache_resource
 def scenario_world(name):
     return load_scenario(name)
+
+
+@st.cache_resource
+def pune_road():
+    from src.config import PUNE_ROAD_CACHE
+    from src.road import RoadKm, osrm_table
+    try:
+        return RoadKm(load_stations(), PUNE_ROAD_CACHE, fetch=osrm_table)   # custom points fetched live, cached
+    except Exception:
+        return None
 
 
 @st.cache_data
@@ -180,7 +186,7 @@ else:
                  "Try another city or include unknown connectors.")
         st.stop()
     stations, world, hist = loc.stations, loc.world, loc.hist
-rec = Recommender(world, hist, stations, am, wm, urgency=urgency)
+rec = Recommender(world, hist, stations, am, wm, urgency=urgency, road=pune_road() if region == "Pune demo" else None)
 _wbp = MODELS / "wait_bound_model.pkl"
 rec.wb = joblib.load(_wbp) if _wbp.exists() else None
 scored = rec.score(lat, lon, t0)
@@ -421,7 +427,7 @@ with tab_rec:
     if ko_go:
         ko_sid = out["chargetrust"]["path"][0]["station_id"]
         w_ko = knock_out(world, ko_sid, t0, hours=ko_hours)
-        rec_ko = Recommender(w_ko, hist, stations, am, wm, urgency=urgency)
+        rec_ko = Recommender(w_ko, hist, stations, am, wm, urgency=urgency, road=rec.road)
         out_ko = run_request(w_ko, rec_ko, q, ["nearest_available", "chargetrust"], first_scores=scored)
         names = scored.set_index("station_id")["name"]
         def path_text(o):
@@ -490,7 +496,7 @@ with tab_sim:
     if "sim" in st.session_state:
         with st.spinner(f"Simulating 30 days at {len(stations)} stations…"):
             w2, h2, stn2 = custom_world(region_key, stations, *st.session_state["sim"])
-        rec2 = Recommender(w2, h2, stn2, am, wm, urgency=urgency)
+        rec2 = Recommender(w2, h2, stn2, am, wm, urgency=urgency, road=rec.road)
         sc2 = rec2.score(lat, lon, t0)
         out2 = run_request(w2, rec2, pd.Series({"lat": lat, "lon": lon, "t0": t0}),
                            ["nearest", "nearest_available", "chargetrust"], first_scores=sc2)
@@ -594,7 +600,7 @@ with tab_about:
                          hide_index=True, width="stretch")
     st.markdown("""
 #### How a recommendation is made
-1. Drive time from straight-line distance × 1.35 (24 km/h off-peak, 15 km/h at peak).
+1. Drive distance: real road km from OSRM on OpenStreetMap roads (Pune pilot; cached). Elsewhere, straight-line × 1.35, labelled. Speeds are assumptions: 24 km/h off-peak, 15 km/h at peak.
 2. P(working on arrival) from the (simulated) operator feed, time since the last session and station history.
 3. Predicted wait if working (gradient boosting; used because it beat the baselines on validation).
 4. Expected minutes = drive + P × wait + (1 − P) × fallback.

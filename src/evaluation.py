@@ -66,8 +66,8 @@ def run_request(world, rec: Recommender, q, strategies, first_scores=None) -> di
 
 def oracle_minutes(world, rec: Recommender, q) -> float:
     """Best single trip with perfect knowledge of the future state."""
-    km = haversine_km(q.lat, q.lon, rec.st.lat.to_numpy(), rec.st.lon.to_numpy())
-    travel = travel_minutes(km, q.t0)
+    km, fac, _ = rec.distances(q.lat, q.lon)
+    travel = travel_minutes(km, q.t0, fac)
     i1 = world.idx(q.t0 + travel)
     n = np.arange(len(travel))
     up = world.up[n, i1]
@@ -105,11 +105,14 @@ def main(n_requests: int = EVAL_REQUESTS):
     stations = load_stations()
     am, wm = joblib.load(MODELS / "availability_model.pkl"), joblib.load(MODELS / "wait_time_model.pkl")
     req = make_requests(stations, n_requests, EVAL_SEED)
+    from src.config import PUNE_ROAD_CACHE
+    from src.road import RoadKm
+    road = RoadKm(stations, PUNE_ROAD_CACHE, fetch=None)     # cached real road km; run `python -m src.road` first
     rows = []
     for sc in EVAL_SCENARIOS:
         t = time.time()
         world, _, _, hist = load_scenario(sc)
-        rec = Recommender(world, hist, stations, am, wm)
+        rec = Recommender(world, hist, stations, am, wm, road=road)
         for q in req.itertuples():
             res = run_request(world, rec, q, STRATEGIES)
             orc = oracle_minutes(world, rec, q)
