@@ -73,6 +73,8 @@ class Recommender:
             "expected_min": expected, "reported": rep, "confidence": [confidence(v) for v in p],
             "wait_queue_rule": base["queue_rule"], "wait_erlang": base["erlang_c"],
         })
+        if getattr(self, "wb", None) is not None:          # optional 90% upper bound, display only
+            df["wait_p90"] = np.asarray(self.wb.predict(X), float)
         return df[~excluded].sort_values("expected_min").reset_index(drop=True)
 
     @staticmethod

@@ -181,6 +181,8 @@ else:
         st.stop()
     stations, world, hist = loc.stations, loc.world, loc.hist
 rec = Recommender(world, hist, stations, am, wm, urgency=urgency)
+_wbp = MODELS / "wait_bound_model.pkl"
+rec.wb = joblib.load(_wbp) if _wbp.exists() else None
 scored = rec.score(lat, lon, t0)
 if region != "Pune demo":
     comp = compatible(stations.set_index("station_id").loc[scored.station_id].reset_index(), want_conn) if want_conn else None
@@ -372,6 +374,9 @@ with tab_rec:
              f"{best.travel_min:.0f} min drive · {best.p_up:.0%} likely working · wait ≈ {best.wait_pred:.0f} min<br/>"
              f"<b style='color:{GREEN}'>Expected to start charging in ≈ {best.expected_min:.0f} min</b> · "
              f"confidence {best.confidence}", best=True)
+        if "wait_p90" in best:
+            st.caption(f"Wait if working: ≈ {best.wait_pred:.0f} min predicted; at most {best.wait_p90:.0f} min in at least "
+                       "90% of cases (held-out coverage 94.7%, simulated).")
         doc = documentation(_srow.loc[best.station_id])
         st.markdown(f'<span class="ct-badge sim">P(working) {best.p_up:.0%} · simulated</span>'
                     f'<span class="ct-badge real">Map data: {doc["label"]} · real</span>', unsafe_allow_html=True)

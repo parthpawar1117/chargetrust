@@ -91,3 +91,13 @@ def test_three_categories(world):
     cats = r.categories(r.score(18.499, 73.8, 26 * 1440))
     assert set(cats) == {"best_overall", "fastest_alternative", "most_reliable_alternative"}
     assert cats["best_overall"] not in (cats["fastest_alternative"], cats["most_reliable_alternative"])
+
+
+def test_optional_wait_bound_column_does_not_change_ranking(world):
+    class Bound:
+        def predict(self, X): return np.full(len(X), 12.0)
+    r = rec(world, [0.9, 0.9, 0.9], [0, 5, 10])
+    before = r.score(18.5, 73.8, 27 * 1440).station_id.tolist()
+    r.wb = Bound()
+    s = r.score(18.5, 73.8, 27 * 1440)
+    assert s.station_id.tolist() == before and (s.wait_p90 == 12.0).all()

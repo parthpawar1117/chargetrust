@@ -1,0 +1,17 @@
+{
+  "target": 0.9,
+  "val_coverage": 0.9458,
+  "test_coverage": 0.9465,
+  "conformal_offset_min": -0.0,
+  "test_mean_bound_min": 15.78,
+  "test_median_bound_min": 0.0,
+  "by_scenario_test_coverage": {
+    "A_normal": 0.9585,
+    "B_moderate": 0.9533,
+    "C_high": 0.9603,
+    "D_peak": 0.9426,
+    "E_multi_failure": 0.9479,
+    "F_demand_spike": 0.924
+  },
+  "n_test": 41974
+}
