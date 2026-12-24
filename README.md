@@ -24,7 +24,8 @@ citing NITI Aayog). Operator apps show self-reported availability, which is ofte
 
 | Category | What | Source |
 | --- | --- | --- |
-| Real infrastructure | 42 charging-station locations in Pune and Pimpri-Chinchwad, operator tags | OpenStreetMap (ODbL), fetched 2026-12-25 |
+| Real infrastructure | 42 charging-station locations in Pune and Pimpri-Chinchwad (the trained pilot), plus every station mapped in India, queried state by state | OpenStreetMap (ODbL), fetched 2026-12-25 |
+| Real road geometry | Four highway corridors (Pune→Mumbai, Pune→Bengaluru, Pune→Nashik, Mumbai→Ahmedabad) | OSRM demo router on OpenStreetMap roads, cached |
 | Real operational data | None. No public real-time feed was used. | — |
 | Simulated operations | Arrivals, sessions, queues, outages, repairs, operator-feed status | `src/simulator.py`, fixed seeds |
 
@@ -76,6 +77,33 @@ versus 11.8% / 26.1% / 41.1% / 10.8% for "nearest reported available".
 
 Full tables: [reports/model_comparison.md](reports/model_comparison.md).
 
+### Beyond the route choice (also simulated, held-out week)
+
+- **Failure cascade.** Knock out ChargeTrust's own pick (the feed is not told) and watch each
+  re-route stop by stop (`src/cascade.py`).
+- **Operator alerts for outages the feed hides.** Alert when P(working) drops below a
+  threshold chosen on validation. Compared with a "no session for N minutes" rule, its
+  precision and F1 are higher in all four scenarios (F1 0.49 / 0.62 / 0.73 / 0.44 against
+  0.30 / 0.50 / 0.64 / 0.29). The idle rule catches more outages (higher recall) at the cost
+  of many more false alarms. See [reports/operator_alerts.md](reports/operator_alerts.md).
+- **Wait upper bound.** Quantile gradient boosting with a split-conformal adjustment. "At
+  most X minutes in at least 90% of cases": held-out coverage is 94.7%, conservative because
+  most waits are zero. See [reports/wait_bound.json](reports/wait_bound.json).
+- **Map-data confidence.** Shown separately from P(working) and never blended with it: the
+  first is real (OSM completeness), the second is simulated.
+
+### India scale (real infrastructure only)
+
+- **National overview and explorer:** filters by state, city, operator, connector and power.
+- **Highway corridors:** mapped stations near the road, the longest mapped gap, and
+  stretches of 20 km or more with no mapped station nearby.
+- **Backup coverage:** the share of stations with no other mapped station within 5 km.
+
+A gap means nothing is mapped there in OpenStreetMap; it is not proof that no charger
+exists. Operational status is unknown for every real station. Details are in
+[docs/NATIONAL_COVERAGE.md](docs/NATIONAL_COVERAGE.md) and
+[docs/DATA_LIMITATIONS.md](docs/DATA_LIMITATIONS.md).
+
 ## Run it
 
 ```bash
@@ -91,7 +119,12 @@ Rebuild everything:
 python -m src.data_collector      # refetch OpenStreetMap (optional; results use the frozen CSV)
 python -m src.train               # ~30 s
 python -m src.evaluation          # ~5 min
-pytest -v                         # 38 tests
+python -m src.operator_alerts     # operator-alert evaluation
+python -m src.wait_bound          # wait upper bound
+python -m src.national.ingest_osm # India, one state at a time (slow; restartable)
+python -m src.national.normalise  # national dataset + quality report
+python -m src.national.corridor   # corridor summary
+pytest -v
 ```
 
 ### Deploy on Streamlit Community Cloud
