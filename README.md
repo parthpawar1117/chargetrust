@@ -75,6 +75,12 @@ versus 12.9% / 28.2% / 44.0% / 10.9% for "nearest reported available".
   Erlang-C in A, C and D (B: −0.9 min, CI −2.5 to 0.7, within noise).
 - Against the queue-length rule it is significantly faster only under high outages
   (−12.4 min, CI −15.7 to −9.1); in A, B and D the difference is within noise.
+- **Robustness:** we changed one simulator assumption at a time (17 settings; the models
+  were not retrained). ChargeTrust was never significantly slower than any baseline. It was
+  significantly faster than the queue rule in the 5 high-outage or bad-feed settings, and
+  tied with it when outages are rare. See [reports/sensitivity.md](reports/sensitivity.md).
+- **Other cities:** on the real station layouts of New Delhi, Bengaluru and Kochi it had the
+  lowest mean in 10 of 12 configurations. See [reports/generalisation.md](reports/generalisation.md).
 - Measured on Pune's roads, road distance is a median 1.38× the straight line
   (10th–90th percentile 1.18–1.82×).
 - Model A test ROC-AUC 0.902 (operator feed alone 0.726), Brier 0.110.

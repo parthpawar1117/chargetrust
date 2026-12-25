@@ -12,10 +12,10 @@ at the bottom**. Swap the parts if that suits you better.
 | --- | --- | --- | --- |
 | 0:00–0:40 | Anton | Problem: about half of public chargers may not work, and apps show stale "available" dots | Deck slides 3–4 |
 | 0:40–2:10 | Megh | Live demo: Pimpri, 15:30, scenario B | App, Smart recommendations tab |
-| 2:10–3:00 | Parth | Evidence: the benchmark, what is real and what is simulated | Deck slide 8 |
+| 2:10–3:00 | Parth | Evidence: benchmark and robustness; what is real and what is simulated | Deck slides 8–9 |
 | 3:00–3:40 | Anton | Scale: India map, Pune→Mumbai corridor gap | App, Highway corridors tab |
 | 3:40–4:20 | Megh | Operators: catching outages that the feed hides | App, Model intelligence tab |
-| 4:20–5:00 | Parth | Roadmap: OCPI feed, driver check-ins; close | Deck slide 10 |
+| 4:20–5:00 | Parth | Roadmap: OCPI feed, driver check-ins; close | Deck slide 12 |
 
 ## Demo click path (Megh)
 
@@ -46,8 +46,8 @@ at the bottom**. Swap the parts if that suits you better.
 
 | Problem | What to do |
 | --- | --- |
-| Map tiles don't load (no Wi-Fi) | Keep going: the markers, cards and replay still work. Or switch to deck slide 9 (screenshots). |
-| App won't start | Present from the deck: slides 5, 8 and 9 hold the same numbers and screenshots. |
+| Map tiles don't load (no Wi-Fi) | Keep going: the markers, cards and replay still work. Or switch to deck slides 10–11 (screenshots). |
+| App won't start | Present from the deck: slides 5, 8, 9 and 10 hold the same numbers and screenshots. |
 | Laptop fails | The deck PDF on USB, presented from any machine. |
 | Judge asks to change inputs | Let them. Any start point, time or scenario works. The default case is labelled as chosen. |
 
@@ -56,15 +56,18 @@ at the bottom**. Swap the parts if that suits you better.
 1. **"Your waits and outages are simulated. Why should we believe this?"**
    Locations and road distances are real. Behaviour is simulated because no Indian operator
    publishes live status openly. The comparison is fair: every strategy faces the same
-   1,000 requests in the same world. And the result holds when we change the simulator's
-   assumptions (see `reports/sensitivity.md`). The models then read a real OCPI feed in
-   place of the simulated one.
+   1,000 requests in the same world. We then changed each simulator assumption in turn
+   (outage rate, feed lag, broken feeds, repair time, demand, session length: 17 settings,
+   models not retrained). ChargeTrust was never significantly slower than any baseline.
+   Connecting a real OCPI feed replaces the simulated status with the same inputs.
 2. **"The queue-length rule is almost as good. Why ML?"**
    When chargers rarely fail, queue length is the only thing that matters, so the simple
-   rule ties. As failures rise, the rule keeps sending people to dead chargers. At high
-   outages ChargeTrust is 12.4 minutes faster (CI −15.7 to −9.1). Public reporting
-   suggests that only 50–60% of Indian chargers are functional, which is exactly the
-   high-outage regime.
+   rule ties. As failures rise, the rule keeps sending people to dead chargers. In our
+   sweep the gap opens once downtime reaches 40% or more (2.5, 3.8 and 6.1 minutes saved at
+   40, 50 and 60%), and when feeds lag or break (7.1 minutes with 40% of feeds broken). In
+   the main benchmark at high outages it is 12.4 minutes faster (CI −15.7 to −9.1). Public
+   reporting suggests that only 50–60% of Indian chargers are functional, which is exactly
+   the regime where it wins.
 3. **"Is the demo cherry-picked?"**
    The default case is chosen to show a re-route, and the app says so. The evidence is the
    average over 1,000 requests per scenario, plus the fact that judges can change any input

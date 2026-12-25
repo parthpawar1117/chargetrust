@@ -81,7 +81,7 @@ OCPI status ingestion, one-tap driver check-ins feeding P(working), routing with
 Training takes about 30 s and the benchmark about 5 min on a laptop. `pytest` runs the test suite. Seeds are fixed.
 
 **27. What did you learn that surprised you?**
-The simple queue-length rule is hard to beat when outages are rare. ChargeTrust's edge grows as reliability drops, which is exactly the Indian situation the problem statement describes.
+The simple queue-length rule is hard to beat when outages are rare. ChargeTrust's edge grows as reliability drops: in the sensitivity sweep it ties the rule at 10–30% downtime and saves 2.5, 3.8 and 6.1 minutes at 40, 50 and 60% (`reports/sensitivity.md`). That is exactly the Indian situation the problem statement describes.
 
 **28. What happens if your recommended station also fails?**
 The recommendation tab has a failure-cascade toggle. It forces ChargeTrust's own pick offline without telling the feed, then replays every stop of the re-route. Because ranking already prices in fallback options, the second stop is usually close.
