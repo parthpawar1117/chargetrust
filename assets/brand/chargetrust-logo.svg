@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 512" aria-label="ChargeTrust">
+  <path d="M256 36 L436 98 C442 100 446 106 446 112 V236 C446 352 368 438 260 476 C257.4 477 254.6 477 252 476 C144 438 66 352 66 236 V112 C66 106 70 100 76 98 Z" fill="#2EE59D"/>
+  <path d="M286 104 L164 276 C160 282 164 290 171 290 H238 L214 402 C212 411 223 416 229 409 L352 238 C356 232 352 224 345 224 H278 L302 114 C304 105 292 98 286 104 Z" fill="#0B1220"/>
+  <text x="520" y="330" font-family="Space Grotesk, Segoe UI, sans-serif" font-weight="700" font-size="210" letter-spacing="-6" fill="#E9EEF5">Charge<tspan fill="#2EE59D">Trust</tspan></text>
+</svg>
